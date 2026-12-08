@@ -446,7 +446,7 @@
       border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px;
       background: #ffffff; flex-wrap: wrap;
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-      animation: popBounce 0.28s ease both;
+        /* blink rokne ke liye popBounce hata diya */
     }
     .item:hover { transform: translateX(3px); border-color: var(--sky-300); box-shadow: 0 6px 16px rgba(2, 132, 199, 0.08); }
     .item.locked { background: #fffbeb; border-color: #fde68a; }
@@ -1834,7 +1834,7 @@
         `;
       }
 
-      filtered.forEach(c => {
+     filtered.slice(0, 150).forEach(c => {
         const rem = remainingLockMs(c.num, now);
         const isLocked = rem > 0;
         const pulseCls = (isLocked && c.num === lastLockedNum) ? " just-locked" : "";
@@ -1853,7 +1853,7 @@
               c.optOut
                 ? `<span class="badge-out">Opt-Out / Do Not Message</span>`
                 : isLocked
-                  ? `<span class="badge-lock">Locked for ${formatDuration(rem)}</span>`
+               ? `<span class="badge-lock" data-lock-num="${c.num}">Locked for ${formatDuration(rem)}</span>`
                   : `<span class="badge-ok">Ready to send${c.lastSentAt ? ` • Last: ${c.lastSentAt}` : ""}</span>`
             }</div>
           </div>
@@ -1892,7 +1892,19 @@
     analyzeTyperLive();
     renderFeatureCatalog();
     renderAll();
-    setInterval(renderAll, 1000);
+  setInterval(() => {
+      const now = Date.now();
+      let needFullRender = false;
+      document.querySelectorAll("[data-lock-num]").forEach(el => {
+        const rem = remainingLockMs(el.dataset.lockNum, now);
+        if (rem > 0) {
+          el.textContent = `Locked for ${formatDuration(rem)}`;
+        } else {
+          needFullRender = true;
+        }
+      });
+      if (needFullRender) renderAll();
+    }, 1000);
   </script>
 </body>
 </html>
