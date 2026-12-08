@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetaPulse Studio Pro — Sky-Light Executive Campaign Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #eef7ff;
+      --bg-grad-1: #dff1ff;
+      --bg-grad-2: #f8fcff;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --ink: #0b2540;
+      --ink-soft: #334e68;
+      --muted: #627d98;
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-200: #bae6fd;
+      --sky-300: #7dd3fc;
+      --sky-500: #0ea5e9;
+      --sky-600: #0284c7;
+      --sky-700: #0369a1;
+      --mint-100: #ccfbf1;
+      --mint-700: #0f766e;
+      --amber-100: #fef3c7;
+      --amber-700: #b45309;
+      --rose-100: #ffe4e6;
+      --rose-700: #be123c;
+      --shadow-sm: 0 4px 16px rgba(2, 132, 199, 0.06);
+      --shadow-md: 0 12px 32px rgba(2, 132, 199, 0.10);
+      --shadow-lg: 0 20px 48px rgba(3, 105, 161, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(56, 189, 248, 0.22), transparent 34%),
+        radial-gradient(circle at 90% 14%, rgba(14, 165, 233, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(186, 230, 253, 0.35), transparent 45%),
+        linear-gradient(180deg, var(--bg-grad-1) 0%, var(--bg-base) 40%, var(--bg-grad-2) 100%);
+      min-height: 100vh;
+      padding: 20px 22px 40px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Floating Vector Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(45px);
+      opacity: 0.55;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb.o1 { width: 320px; height: 320px; background: #7dd3fc; top: -70px; left: -60px; }
+    .orb.o2 { width: 280px; height: 280px; background: #bae6fd; top: 38%; right: -80px; animation-delay: -5s; }
+    .orb.o3 { width: 260px; height: 260px; background: #a5f3fc; bottom: -60px; left: 28%; animation-delay: -9s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -24px) scale(1.08); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Glass Sticky Topbar */
+    .top {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(186, 230, 253, 0.9);
+      border-radius: 20px;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      animation: fadeSlideUp 0.45s ease both;
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .logo-badge {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.30);
+      position: relative;
+      overflow: hidden;
+    }
+    .logo-badge::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: shimmerSweep 3.8s infinite;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--sky-100), #f0f9ff);
+      color: var(--sky-700);
+      border: 1px solid var(--sky-200);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+      animation: pulseDot 1.8s infinite;
+    }
+    .brand p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+
+    /* Navigation Pills */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 0;
+      padding: 10px 14px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--sky-200);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlideUp 0.5s ease both;
+    }
+    .nav-bar a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--sky-700);
+      background: var(--sky-50);
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--sky-200);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-bar a:hover {
+      background: linear-gradient(135deg, var(--sky-600), var(--sky-500));
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.22);
+    }
+
+    /* Hero Graphic Banner */
+    .hero-strip {
+      margin-top: 16px;
+      background: linear-gradient(120deg, #0369a1 0%, #0284c7 48%, #38bdf8 100%);
+      border-radius: 20px;
+      padding: 20px 24px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlideUp 0.55s ease both;
+    }
+    .hero-strip::before {
+      content: "";
+      position: absolute;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.10);
+      right: -50px; top: -90px;
+    }
+    @media (max-width: 860px) { .hero-strip { grid-template-columns: 1fr; } }
+    .hero-strip h2 { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: #fff; }
+    .hero-strip p { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.9); max-width: 600px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .hero-graphic {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 12px 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* 6 KPI Stat Cards */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(140px, 1fr));
+      gap: 13px;
+      margin: 16px 0;
+    }
+    @media (max-width: 1080px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 600px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    .stat {
+      background: var(--surface-solid);
+      border: 1px solid var(--sky-200);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .stat-top { display: flex; justify-content: space-between; align-items: center; }
+    .stat-ico {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: var(--sky-100); color: var(--sky-700);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .stat span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .stat strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 6px;
+      display: block;
+      color: var(--ink);
+    }
+    .stat small { font-size: 11px; color: var(--muted); }
+
+    /* Equal-Height Main Workspace Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.06fr 1.34fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .col-stack > .card { margin-bottom: 0; }
+    .col-stack > .card.grow {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (max-width: 940px) {
+      .grid, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(186, 230, 253, 0.95);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--sky-300);
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .title-with-ico { display: inline-flex; align-items: center; gap: 9px; }
+    .sec-ico {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--sky-100), #fff);
+      border: 1px solid var(--sky-200);
+      color: var(--sky-700);
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin: 11px 0 5px; }
+    textarea, input[type="text"], input[type="number"], input[type="search"], select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #ffffff;
+      transition: all 0.2s ease;
+    }
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: var(--sky-500);
+      box-shadow: 0 0 0 3.5px rgba(14, 165, 233, 0.16);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+
+    /* Buttons with Micro-Animations */
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    button {
+      border: 0;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--sky-600), var(--sky-500));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.20);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    button:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      box-shadow: 0 7px 18px rgba(2, 132, 199, 0.28);
+      filter: brightness(1.03);
+    }
+    button:active:not(:disabled) { transform: translateY(0); }
+    button.sec {
+      background: var(--sky-50);
+      color: var(--sky-700);
+      border: 1px solid var(--sky-200);
+      box-shadow: none;
+    }
+    button.sec:hover:not(:disabled) { background: var(--sky-100); box-shadow: 0 4px 10px rgba(2, 132, 199, 0.10); }
+    button.ok {
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.22);
+    }
+    button.warn {
+      background: var(--amber-100);
+      color: var(--amber-700);
+      border: 1px solid #fcd34d;
+      box-shadow: none;
+    }
+    button.danger {
+      background: var(--rose-100);
+      color: var(--rose-700);
+      border: 1px solid #fecdd3;
+      box-shadow: none;
+    }
+    button.sm { padding: 6px 10px; font-size: 11.5px; border-radius: 9px; }
+    button:disabled {
+      background: #e2e8f0;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Poster Upload Dropzone */
+    .poster-box {
+      margin-top: 12px;
+      border: 1.5px dashed var(--sky-300);
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+      border-radius: 14px;
+      padding: 14px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .poster-box:hover { border-color: var(--sky-500); background: #f0f9ff; }
+    .poster-preview {
+      margin-top: 10px;
+      max-height: 190px;
+      max-width: 100%;
+      border-radius: 12px;
+      display: none;
+      object-fit: contain;
+      background: #fff;
+      padding: 6px;
+      border: 1px solid var(--sky-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Contact Queue */
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 640px) { .toolbar { grid-template-columns: 1fr; } }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+      flex: 1;
+      min-height: 360px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .empty-state {
+      border: 1.5px dashed var(--sky-300);
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      margin: auto 0;
+    }
+    .empty-state svg { margin-bottom: 8px; }
+    .empty-state strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 5px; }
+    .empty-state p { margin: 0 auto 14px; font-size: 12.5px; color: var(--muted); max-width: 410px; }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #ffffff;
+      flex-wrap: wrap;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      animation: fadeSlideUp 0.25s ease both;
+    }
+    .item:hover {
+      transform: translateX(3px);
+      border-color: var(--sky-300);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.08);
+    }
+    .item.locked { background: #fffbeb; border-color: #fde68a; }
+    .item.opted-out { background: #fff1f2; border-color: #fecdd3; opacity: 0.85; }
+    .num { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .tag-chip {
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px; padding: 2px 8px; border-radius: 999px;
+      background: var(--sky-100); color: var(--sky-700); font-weight: 700;
+    }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .badge-ok { color: var(--mint-700); font-weight: 700; }
+    .badge-lock { color: var(--amber-700); font-weight: 700; }
+    .badge-out { color: var(--rose-700); font-weight: 700; }
+    .actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+    /* Realistic WhatsApp Bubble Preview */
+    .wa-preview {
+      background: #efeae2;
+      border: 1px solid #d1d5db;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .wa-header {
+      background: linear-gradient(135deg, #075e54, #128c7e);
+      color: #fff;
+      padding: 9px 13px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .wa-bubble {
+      background: #dcf8c6;
+      color: #111b21;
+      padding: 11px 13px;
+      border-radius: 12px 12px 2px 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+    .wa-bubble img {
+      max-width: 100%;
+      max-height: 155px;
+      border-radius: 9px;
+      display: none;
+      margin-bottom: 8px;
+      object-fit: cover;
+    }
+
+    .notice {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--sky-50);
+      border: 1px solid var(--sky-200);
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .meter-bar {
+      height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0;
+    }
+    .meter-fill {
+      height: 100%; width: 92%;
+      background: linear-gradient(90deg, #0284c7, #0ea5e9, #10b981);
+      transition: width 0.35s ease;
+    }
+
+    /* Feature Directory Grid */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 960px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { .feat-grid { grid-template-columns: 1fr; } }
+    .feat-item {
+      border: 1px solid var(--sky-200);
+      background: linear-gradient(180deg, #ffffff 0%, var(--sky-50) 100%);
+      border-radius: 14px;
+      padding: 13px 15px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .feat-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--sky-500);
+      box-shadow: var(--shadow-sm);
+    }
+    .feat-item strong { display: block; font-size: 13px; color: var(--sky-700); margin-bottom: 4px; }
+    .feat-item p { margin: 0; font-size: 12px; color: var(--muted); }
+
+    /* Activity Logs */
+    .log-box {
+      max-height: 240px;
+      overflow-y: auto;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+    }
+    .log-line { padding: 5px 0; border-bottom: 1px dashed rgba(148, 163, 184, 0.22); }
+    .log-line:first-child { color: #38bdf8; }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 20px 0 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+
+  <div class="wrap">
+    <!-- Glass Sticky Top Header -->
+    <div class="top">
+      <div class="brand-row">
+        <div class="logo-badge" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17V7L9.5 13L15 7V17" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="19" cy="12" r="2.5" fill="white"/>
+          </svg>
+        </div>
+        <div class="brand">
+          <h1>
+            MetaPulse Studio Pro
+            <span class="pill"><span class="live-dot"></span> 60 ACTIVE MODULES</span>
+            <span class="pill">CLICK-TO-CHAT + 5H LOCK</span>
+          </h1>
+          <p>Zero API setup • Auto +91 formatting • Poster clipboard sync • Anti-spam guardrails • Direct WhatsApp redirect</p>
+        </div>
+      </div>
+      <div class="row" style="margin:0;">
+        <button class="sec" onclick="exportBackupJSON()">Backup JSON</button>
+        <button class="sec" onclick="document.getElementById('restoreFile').click()">Restore JSON</button>
+        <input id="restoreFile" type="file" accept=".json" style="display:none;" onchange="restoreBackupJSON(event)" />
+        <button class="warn" onclick="clearAllLocks()">Reset 5h Locks</button>
+      </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+      <a href="#sec-studio">1. Numbers &amp; Poster</a>
+      <a href="#sec-queue">2. Contact Queue (5h Lock)</a>
+      <a href="#sec-templates">3. Spin Templates</a>
+      <a href="#sec-antispam">4. Anti-Spam Guardrails</a>
+      <a href="#sec-tools">5. Bulk Extractor</a>
+      <a href="#sec-logs">6. Live Console Log</a>
+      <a href="#sec-catalog">7. Feature Directory</a>
+    </div>
+
+    <!-- Graphic Hero Strip -->
+    <div class="hero-strip">
+      <div>
+        <h2>Sky-Light WhatsApp Re-Engagement &amp; Quick-Send Command Center</h2>
+        <p>Kisi bhi raw list ko clean +91 contacts mein badlo, poster image clipboard par sync rakho, aur har contact ko ek click mein WhatsApp par redirect karke 5 ghante ke cooldown lock ke saath safely message bhejo.</p>
+        <div class="hero-badges">
+          <span class="hero-badge">Auto +91 Formatter</span>
+          <span class="hero-badge">5-Hour Per-Number Lock</span>
+          <span class="hero-badge">Multi-Variant Spinner (||)</span>
+          <span class="hero-badge">Zero Cloud API Hassle</span>
+        </div>
+      </div>
+      <div class="hero-graphic" aria-hidden="true">
+        <svg viewBox="0 0 320 96" width="100%" height="92" fill="none">
+          <rect x="6" y="16" width="84" height="64" rx="12" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.45)"/>
+          <text x="48" y="45" fill="white" font-size="11" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif">RAW +91</text>
+          <text x="48" y="62" fill="#e0f2fe" font-size="9.5" text-anchor="middle" font-family="Inter, sans-serif">Auto Clean</text>
+
+          <path d="M96 48H116" stroke="white" stroke-width="2" stroke-dasharray="3 3"/>
+          <polygon points="116,44 123,48 116,52" fill="white"/>
+
+          <rect x="126" y="16" width="84" height="64" rx="12" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.55)"/>
+          <text x="168" y="45" fill="white" font-size="11" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif">MSG + IMG</text>
+          <text x="168" y="62" fill="#e0f2fe" font-size="9.5" text-anchor="middle" font-family="Inter, sans-serif">Clipboard Sync</text>
+
+          <path d="M216 48H236" stroke="white" stroke-width="2" stroke-dasharray="3 3"/>
+          <polygon points="236,44 243,48 236,52" fill="white"/>
+
+          <rect x="246" y="16" width="68" height="64" rx="12" fill="rgba(16,185,129,0.35)" stroke="rgba(255,255,255,0.65)"/>
+          <text x="280" y="45" fill="white" font-size="11" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif">5H LOCK</text>
+          <text x="280" y="62" fill="#ecfdf5" font-size="9.5" text-anchor="middle" font-family="Inter, sans-serif">Anti-Spam</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 6 KPI Cards -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-top"><span>Total +91 Contacts</span><div class="stat-ico">📋</div></div>
+        <strong id="stTotal">0</strong><small>Deduplicated list</small>
+      </div>
+      <div class="stat">
+        <div class="stat-top"><span>Ready to Send</span><div class="stat-ico">⚡</div></div>
+        <strong id="stReady">0</strong><small>Unlocked &amp; active</small>
+      </div>
+      <div class="stat">
+        <div class="stat-top"><span>Locked (5h Cooldown)</span><div class="stat-ico">🔒</div></div>
+        <strong id="stLocked">0</strong><small>Live countdown active</small>
+      </div>
+      <div class="stat">
+        <div class="stat-top"><span>Sent Today</span><div class="stat-ico">🚀</div></div>
+        <strong id="stToday">0</strong><small id="stCapNote">Cap: 40 / day</small>
+      </div>
+      <div class="stat">
+        <div class="stat-top"><span>Opt-Out / Skipped</span><div class="stat-ico">🛡️</div></div>
+        <strong id="stOptOut">0</strong><small>Protected contacts</small>
+      </div>
+      <div class="stat">
+        <div class="stat-top"><span>Safety Health Score</span><div class="stat-ico">💚</div></div>
+        <strong id="stHealth">96%</strong><small id="stWindow">Optimal IST Window</small>
+      </div>
+    </div>
+
+    <!-- Equal-Height Main Studio + Queue Grid -->
+    <div class="grid">
+      <!-- Left Column -->
+      <div class="col-stack">
+        <div class="card grow" id="sec-studio">
+          <h2>
+            <span class="title-with-ico"><span class="sec-ico">1</span> Numbers, Format &amp; Poster Studio</span>
+          </h2>
+          <div class="sub">10-digit, 0-prefix, +91 ya CSV/XML tags daalo — automatic clean +91 list ban jayegi.</div>
+
+          <label for="rawNumbers">Paste Phone Numbers / CSV / XML</label>
+          <textarea id="rawNumbers" placeholder="7740848000, 09876543210&#10;+91 82332-62395&#10;<phone>9811122233</phone>"></textarea>
+
+          <div class="row">
+            <label style="margin:0; flex:1;">Default Segment Tag:
+              <select id="defaultTag">
+                <option value="VIP">VIP</option>
+                <option value="Rejoin">Rejoin</option>
+                <option value="Hot Lead">Hot Lead</option>
+                <option value="Member">Member</option>
+              </select>
+            </label>
+            <label style="margin:0; flex:1;">Upload TXT / CSV / XML:
+              <input type="file" accept=".txt,.csv,.xml,.vcf" onchange="importNumberFile(event)" />
+            </label>
+          </div>
+
+          <div class="row">
+            <button onclick="loadNumbers()">Load &amp; Format (+91)</button>
+            <button class="sec" onclick="loadSample()">Load Sample List</button>
+            <button class="sec" onclick="dedupeAndSort()">Sort &amp; Clean</button>
+            <button class="danger" onclick="clearContacts()">Clear All</button>
+          </div>
+
+          <label for="msgFormat">Message Description (Variants ke liye <code>||</code> aur variables <code>{number}</code>, <code>{tag}</code>, <code>{date}</code> use karein)</label>
+          <textarea id="msgFormat" oninput="updatePreview()">Hey {number}! Humari {tag} community mein naya update live hai — neeche link se abhi join karo! || Hello {number}, aapko exclusive {tag} access ke liye invite kiya gaya hai — aaj hi check karein!</textarea>
+
+          <div class="row">
+            <button class="sm sec" onclick="insertToken('{number}')">+ {number}</button>
+            <button class="sm sec" onclick="insertToken('{tag}')">+ {tag}</button>
+            <button class="sm sec" onclick="insertToken('{date}')">+ {date}</button>
+            <button class="sm sec" onclick="insertToken(' || ')">+ Add Variant (||)</button>
+            <button class="sm ok" onclick="copyFormattedPreview()">Copy Message</button>
+          </div>
+
+          <label for="posterUrl">Poster / Image Link (Optional — message ke saath clickable preview link jayega)</label>
+          <input id="posterUrl" type="text" placeholder="https://your-site.com/poster.jpg" oninput="updatePreview()" />
+
+          <div class="poster-box">
+            <label for="posterFile" style="margin-top:0;">Poster / Image Upload (Send dabate hi clipboard par auto-copy hogi)</label>
+            <input id="posterFile" type="file" accept="image/*" onchange="handlePoster(event)" />
+            <img id="posterPreview" class="poster-preview" alt="Uploaded poster preview" />
+            <div class="meta" id="posterStatus">Koi image upload nahi hai. Upload karne par preview yahan dikhega aur Send par clipboard mein copy hoga.</div>
+            <div class="row">
+              <button class="sm sec" onclick="copyImageNow()">Copy Image Now</button>
+              <button class="sm danger" onclick="removePoster()">Remove Image</button>
+            </div>
+          </div>
+
+          <div class="wa-preview">
+            <div class="wa-header">
+              <span>Live WhatsApp Redirect Preview</span>
+              <span class="mono" id="previewMeta">0 chars • Variant #1</span>
+            </div>
+            <div class="wa-bubble">
+              <img id="waBubbleImg" alt="Poster preview" />
+              <div id="waBubbleText"></div>
+            </div>
+          </div>
+
+          <div class="notice" id="statusBar">
+            Tip: Send dabate hi WhatsApp chat message ke saath open hogi aur uploaded poster clipboard par copy ho jayega—bas Ctrl/Cmd+V aur Enter dabana hai.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="col-stack">
+        <div class="card grow" id="sec-queue">
+          <h2>
+            <span class="title-with-ico"><span class="sec-ico">2</span> Contact Queue &amp; One-Click Send (5-Hour Lock)</span>
+            <span class="pill" id="queueCountBadge">0 contacts</span>
+          </h2>
+          <div class="sub">Har number ke aage Send button hai. Click karte hi WhatsApp khulega aur wo number 5 ghante ke liye lock ho jayega.</div>
+
+          <div class="toolbar">
+            <input id="searchBox" type="search" placeholder="Search number ya tag..." oninput="renderAll()" />
+            <select id="filterStatus" onchange="renderAll()">
+              <option value="all">Filter: All Numbers</option>
+              <option value="ready">Ready to Send Only</option>
+              <option value="locked">Locked (5h) Only</option>
+              <option value="optout">Opt-Out Only</option>
+            </select>
+            <select id="filterTag" onchange="renderAll()">
+              <option value="all">Tag: All</option>
+              <option value="VIP">VIP</option>
+              <option value="Rejoin">Rejoin</option>
+              <option value="Hot Lead">Hot Lead</option>
+              <option value="Member">Member</option>
+            </select>
+          </div>
+
+          <div class="row" style="margin-top:0; margin-bottom:8px;">
+            <button class="ok" onclick="sendNextReady()">Open Next Ready Number</button>
+            <button class="sec" onclick="copyAllReadyNumbers()">Copy All Ready (+91)</button>
+            <button class="sec" onclick="exportReadyCSV()">Export CSV</button>
+          </div>
+
+          <div class="list" id="queueList"></div>
+        </div>
+
+        <div class="card">
+          <h2>Quick 3-Step Campaign Flow</h2>
+          <div class="sub">Zero API conflict ke saath fast aur safe sending routine:</div>
+          <div class="feat-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 8px;">
+            <div class="feat-item">
+              <strong>Step 1: Format +91</strong>
+              <p>Raw numbers paste karke <b>Load &amp; Format (+91)</b> dabayein.</p>
+            </div>
+            <div class="feat-item">
+              <strong>Step 2: Text + Poster</strong>
+              <p>Poster upload karein aur <code>||</code> variants ke saath message set karein.</p>
+            </div>
+            <div class="feat-item">
+              <strong>Step 3: Send &amp; 5h Lock</strong>
+              <p><b>Send</b> click karte hi WhatsApp open hoga, paste karein aur number 5h lock.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3 & 4 -->
+    <div class="grid-2">
+      <div class="card" id="sec-templates">
+        <h2><span class="title-with-ico"><span class="sec-ico">3</span> Ready-Made Spin Templates</span></h2>
+        <div class="sub">Ek click mein 3-variant anti-spam message templates load karein.</div>
+
+        <div class="feat-grid" style="grid-template-columns: 1fr;">
+          <div class="feat-item">
+            <strong>VIP Community Rejoin (3 Variants)</strong>
+            <p>Purane inactive members ko wapas group/channel mein laane ke liye.</p>
+            <div class="row"><button class="sm sec" onclick="applyPreset('rejoin')">Use Template</button></div>
+          </div>
+          <div class="feat-item">
+            <strong>New Offer / Event Alert (3 Variants)</strong>
+            <p>Naye launch ya limited-time update ke liye conversational wording.</p>
+            <div class="row"><button class="sm sec" onclick="applyPreset('offer')">Use Template</button></div>
+          </div>
+          <div class="feat-item">
+            <strong>Polite Follow-Up + Opt-Out Line (3 Variants)</strong>
+            <p>Spam reports kam rakhne ke liye polite reminder ke saath.</p>
+            <div class="row"><button class="sm sec" onclick="applyPreset('followup')">Use Template</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="sec-antispam">
+        <h2><span class="title-with-ico"><span class="sec-ico">4</span> Anti-Spam &amp; Safety Guardrails</span></h2>
+        <div class="sub">Account restriction aur spam flags se bachne ke liye built-in safety rules.</div>
+
+        <div class="row">
+          <label style="margin:0; flex:1;">Daily Max Send Cap:
+            <input id="dailyCap" type="number" value="40" min="1" max="500" onchange="renderAll()" />
+          </label>
+          <label style="margin:0; flex:1;">Minimum Gap Between Clicks (sec):
+            <input id="gapSec" type="number" value="15" min="3" max="180" onchange="renderAll()" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label style="margin:0; flex:1;">Lock Duration (Hours):
+            <input id="lockHours" type="number" value="5" min="1" max="72" onchange="renderAll()" />
+          </label>
+          <label style="margin:0; flex:1;">Quiet Hours Guard (IST):
+            <select id="quietGuard" onchange="renderAll()">
+              <option value="warn">Warn between 10 PM – 8 AM</option>
+              <option value="block">Block sends during 10 PM – 8 AM</option>
+              <option value="off">Off (24x7 allow)</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="margin-top:12px;">
+          <div class="meta"><strong>Account Safety Meter:</strong> <span id="healthLabel">Low Risk — Safe Pacing</span></div>
+          <div class="meter-bar"><div class="meter-fill" id="healthBar"></div></div>
+        </div>
+
+        <div class="notice">
+          <strong>Safety Rules:</strong>
+          1) <code>||</code> se kam se kam 3 message variants rakho.
+          2) Har click ke beech 15–30 second ka natural gap rakho.
+          3) Mana karne wale contact par <strong>Opt-Out</strong> dabao.
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5 & 6 -->
+    <div class="grid-2">
+      <div class="card" id="sec-tools">
+        <h2><span class="title-with-ico"><span class="sec-ico">5</span> Bulk Number Extractor &amp; Cleaner</span></h2>
+        <div class="sub">Kisi bhi messy text, paragraph ya chat dump se mobile numbers extract karein.</div>
+
+        <label for="messyText">Paste Any Messy Text / Chat Dump / HTML</label>
+        <textarea id="messyText" style="min-height:76px;" placeholder="Yahan koi bhi mixed text paste karo jisme beech-beech mein mobile numbers likhe hon..."></textarea>
+        <div class="row">
+          <button onclick="extractFromMessy()">Extract &amp; Add All +91 Numbers</button>
+          <button class="sec" onclick="removeInvalidSeries()">Remove Non-6/7/8/9 Series</button>
+        </div>
+      </div>
+
+      <div class="card" id="sec-logs">
+        <h2>
+          <span class="title-with-ico"><span class="sec-ico">6</span> Live Session &amp; Send Audit Console</span>
+          <button class="sm sec" onclick="clearLogs()">Clear Logs</button>
+        </h2>
+        <div class="sub">Har send click, lock activation, aur safety alert ka real-time log.</div>
+        <div class="log-box" id="auditLog"></div>
+      </div>
+    </div>
+
+    <!-- Section 7 -->
+    <div class="card" id="sec-catalog">
+      <h2>
+        <span class="title-with-ico"><span class="sec-ico">7</span> Complete Built-In Feature Directory</span>
+        <span class="pill" id="featTotalPill">60 Active Modules</span>
+      </h2>
+      <div class="sub">API-free architecture ke saath sabhi core modules aur safety features ki detail.</div>
+      <input id="featSearch" type="search" placeholder="Search features (e.g. lock, poster, +91, anti-spam, CSV, variant)..." oninput="renderFeatureCatalog()" />
+      <div class="feat-grid" id="featGrid"></div>
+    </div>
+
+    <div class="footer">
+      MetaPulse Studio Pro • Sky-Light WhatsApp Click-to-Chat Workspace • Built for Fast, Safe Re-Engagement
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "metapulse_studio_pro_v4";
+    let state = loadState();
+    let posterBlob = null;
+    let lastClickTime = 0;
+    let variantCursor = 0;
+
+    const FEATURE_LIST = [
+      ["1. Zero-API Click-to-Chat Engine", "Bina Meta Cloud API, token ya webhook ke seedha wa.me redirect se WhatsApp open karta hai."],
+      ["2. Auto +91 Country Prefixing", "10-digit Indian numbers ke aage automatic +91 lagata hai."],
+      ["3. Leading Zero Stripper", "09876543210 jaise numbers se extra leading 0 hata kar clean +91 format banata hai."],
+      ["4. Space, Dash & Bracket Cleaner", "+91 (823) 326-2395 jaise formatted numbers ko clean digits mein convert karta hai."],
+      ["5. XML Tag Number Extractor", "<phone>...</phone> tags ke andar likhe numbers ko directly parse karta hai."],
+      ["6. CSV & TXT File Importer", "Local .csv, .txt, .xml ya .vcf files upload karke numbers load karta hai."],
+      ["7. Messy Text Regex Extractor", "Kisi bhi paragraph ya chat dump se valid Indian mobile numbers nikalta hai."],
+      ["8. Automatic Deduplication", "Duplicate numbers ko automatically skip karke clean unique queue banata hai."],
+      ["9. Series Validation (6-9)", "Sirf valid Indian mobile series (6, 7, 8, 9 se shuru) ko filter karne ka option."],
+      ["10. Individual Send Button Per Contact", "Har contact row ke saamne dedicated one-click Send button milta hai."],
+      ["11. 5-Hour Per-Number Send Lock", "Send click hote hi us number ka button 5 ghante ke liye lock ho jata hai."],
+      ["12. Live Second-by-Second Countdown", "Har locked contact ke neeche exact remaining time (Hh Mm Ss) live chalta hai."],
+      ["13. Persistent LocalStorage Locks", "Page refresh ya browser restart ke baad bhi 5-hour lock timer safe rehta hai."],
+      ["14. Custom Lock Duration Control", "Zaroorat padne par lock duration ko 1 se 72 ghante tak adjust kar sakte ho."],
+      ["15. Single-Number Unlock Option", "Kisi ek number ka lock zaroorat padne par individually reset kar sakte ho."],
+      ["16. Bulk Reset All 5h Locks", "Ek click mein sabhi active locks clear karne ka admin control."],
+      ["17. Poster / Image File Upload", "Campaign poster ya promo image upload karke preview dekh sakte ho."],
+      ["18. Instant Poster Thumbnail Preview", "Upload karte hi studio aur WhatsApp bubble preview mein image dikhti hai."],
+      ["19. Auto Clipboard Image Copy on Upload", "Supported browsers mein image upload hote hi clipboard par PNG copy ho jati hai."],
+      ["20. Auto Clipboard Refresh on Send", "Har Send click par poster image dobara clipboard par copy hoti hai taaki Ctrl/Cmd+V ready rahe."],
+      ["21. Hosted Poster URL Attachment", "Public image link ko message description ke saath clickable preview ke roop mein bhej sakte ho."],
+      ["22. Multi-Variant Message Spinner (||)", "|| separator se multiple message variations rotate hoti hain taaki har message unique lage."],
+      ["23. Dynamic {number} Variable", "Message ke andar recipient ka formatted +91 number automatically insert hota hai."],
+      ["24. Dynamic {tag} Segment Variable", "Contact ka assigned tag (VIP, Rejoin, Hot Lead) message mein auto-fill hota hai."],
+      ["25. Dynamic {date} Variable", "Aaj ki date automatically message mein add karne ka shortcode."],
+      ["26. One-Click Token Inserter Buttons", "Editor ke neeche buttons se {number}, {tag}, {date} aur || insert karein."],
+      ["27. Live WhatsApp Bubble Preview", "Send karne se pehle message aur poster ka real WhatsApp chat bubble preview."],
+      ["28. Live Character & Variant Counter", "Message length aur active variant number real-time display hota hai."],
+      ["29. Ready-Made Rejoin Templates", "Community rejoin ke liye 3 pre-written anti-spam variants."],
+      ["30. Ready-Made Offer Templates", "Promo aur launch announcements ke liye 3 conversational variants."],
+      ["31. Ready-Made Follow-Up Templates", "Polite follow-up messages ke liye pre-built templates."],
+      ["32. Minimum Click Gap Guard (Anti-Spam)", "Rapid-fire clicking rokne ke liye sends ke beech configurable second gap."],
+      ["33. Live Cooldown Wait Alert", "Jaldi click karne par exact kitne seconds rukna hai uska live alert milta hai."],
+      ["34. Daily Maximum Send Cap", "Ek din mein over-messaging rokne ke liye configurable daily send limit."],
+      ["35. Automatic Midnight Counter Reset", "Sent Today counter har din midnight par automatically reset hota hai."],
+      ["36. IST Quiet Hours Protection", "Raat 10 PM se subah 8 AM IST ke beech warning ya send block guardrail."],
+      ["37. Live Account Safety Health Score", "Daily cap, gap seconds aur variants ke basis par real-time safety percentage."],
+      ["38. Visual Risk Meter Bar", "Green-to-blue visual safety bar jo pacing health dikhata hai."],
+      ["39. One-Click Opt-Out / Do-Not-Send Tag", "Kisi number ko permanently Opt-Out mark karke accidental message se bachayein."],
+      ["40. Opt-Out Restore Toggle", "Galti se Opt-Out hue number ko wapas active list mein laane ka button."],
+      ["41. Contact Segment Tagging", "VIP, Rejoin, Hot Lead aur Member tags ke saath contacts organize karein."],
+      ["42. Instant Search by Number or Tag", "Badi list mein kisi bhi number ya tag ko turant filter karein."],
+      ["43. Status Filter (Ready / Locked / Opt-Out)", "Sirf Ready ya sirf Locked contacts dekhne ke liye quick dropdown."],
+      ["44. Tag-Based Queue Filter", "Specific segment (jaise sirf VIP) ko isolate karke campaign chalayein."],
+      ["45. Open Next Ready Shortcut", "Queue mein agle unlocked number ko seedha ek button se open karein."],
+      ["46. Bulk Copy Ready +91 Numbers", "Sabhi unlocked numbers ko ek click mein clipboard par copy karein."],
+      ["47. CSV Export with Lock Status", "Contacts, tags aur lock status ko CSV file mein download karein."],
+      ["48. Full Studio JSON Backup", "Apne contacts, locks aur logs ka full JSON backup download karein."],
+      ["49. JSON Backup Restore", "Saved JSON file upload karke poora state wapas restore karein."],
+      ["50. Real-Time Audit Activity Log", "Har send, lock, unlock aur warning ka timestamped console log."],
+      ["51. Sticky Glass Command Header", "Neeche scroll karte waqt bhi quick actions aur status hamesha accessible."],
+      ["52. Smooth Section Jump Navigation", "Ek click mein kisi bhi section par smooth jump karein."],
+      ["53. 6-Card Live KPI Dashboard", "Total, Ready, Locked, Sent Today, Opt-Out aur Safety Score ek nazar mein."],
+      ["54. Individual Contact Delete Button", "Queue se kisi bhi unwanted number ko turant remove karein."],
+      ["55. Alphabetical / Numeric Sort", "Loaded contacts ko clean ascending order mein sort karein."],
+      ["56. Sample Contact Loader", "Testing ke liye 1-click sample Indian numbers load karein."],
+      ["57. Safe URL Encoding", "Emojis, line breaks aur special symbols ko wa.me URL ke liye safely encode karta hai."],
+      ["58. Noopener Noreferrer Tab Isolation", "WhatsApp links ko secure isolated browser tabs mein open karta hai."],
+      ["59. Canvas PNG Image Normalizer", "JPG/WebP images ko clipboard compatibility ke liye PNG mein convert karta hai."],
+      ["60. Feature Directory Live Search", "Sabhi built-in modules mein se kisi bhi feature ko keyword se turant search karein."]
+    ];
+
+    function loadState() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (parsed && Array.isArray(parsed.contacts)) return parsed;
+      } catch {}
+      return { contacts: [], locks: {}, sentLog: [], logs: [] };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function addLog(text) {
+      const time = new Date().toLocaleTimeString("en-IN", { hour12: true });
+      state.logs.unshift(`[${time}] ${text}`);
+      if (state.logs.length > 80) state.logs.length = 80;
+    }
+
+    function normalizeIN(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+      if (digits.length === 10 && /^[6-9]/.test(digits)) return "91" + digits;
+      if (digits.length === 12 && digits.startsWith("91") && /^[6-9]/.test(digits.slice(2))) return digits;
+      return null;
+    }
+
+    function getLockDurationMs() {
+      const hrs = Math.max(1, parseFloat(document.getElementById("lockHours")?.value) || 5);
+      return hrs * 60 * 60 * 1000;
+    }
+
+    function loadNumbers() {
+      const raw = document.getElementById("rawNumbers").value;
+      const tag = document.getElementById("defaultTag").value || "VIP";
+      const tokens = raw.split(/[\s,;|<>/"'()]+/);
+      const existing = new Set(state.contacts.map(c => c.num));
+      let added = 0;
+
+      for (const t of tokens) {
+        const norm = normalizeIN(t);
+        if (norm && !existing.has(norm)) {
+          existing.add(norm);
+          state.contacts.push({ num: norm, tag, optOut: false });
+          added++;
+        }
+      }
+      addLog(`Loaded ${added} new +91 contacts (Tag: ${tag}).`);
+      saveState();
+      renderAll();
+      setStatus(`${added} naye valid +91 numbers add hue. Total: ${state.contacts.length}.`);
+    }
+
+    function loadSample() {
+      document.getElementById("rawNumbers").value = "7740848000\n09876543210\n+91 82332-62395\n9811122233";
+      loadNumbers();
+    }
+
+    function importNumberFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("rawNumbers").value = reader.result;
+        loadNumbers();
+      };
+      reader.readAsText(file);
+    }
+
+    function extractFromMessy() {
+      const txt = document.getElementById("messyText").value;
+      const matches = txt.match(/(?:\+?91[\s-]?)?0?[6-9]\d{9}/g) || [];
+      document.getElementById("rawNumbers").value = matches.join("\n");
+      loadNumbers();
+    }
+
+    function removeInvalidSeries() {
+      const before = state.contacts.length;
+      state.contacts = state.contacts.filter(c => /^91[6-9]\d{9}$/.test(c.num));
+      const removed = before - state.contacts.length;
+      addLog(`Removed ${removed} invalid series numbers.`);
+      saveState();
+      renderAll();
+      setStatus(`${removed} invalid numbers remove kiye gaye.`);
+    }
+
+    function dedupeAndSort() {
+      const seen = new Set();
+      state.contacts = state.contacts.filter(c => {
+        if (seen.has(c.num)) return false;
+        seen.add(c.num);
+        return true;
+      }).sort((a, b) => a.num.localeCompare(b.num));
+      saveState();
+      renderAll();
+      setStatus("Contacts sort aur deduplicate ho gaye.");
+    }
+
+    function clearContacts() {
+      state.contacts = [];
+      addLog("Cleared all contacts from queue.");
+      saveState();
+      renderAll();
+      setStatus("Saari contact list clear kar di gayi.");
+    }
+
+    function insertToken(tok) {
+      const el = document.getElementById("msgFormat");
+      const start = el.selectionStart || el.value.length;
+      el.value = el.value.slice(0, start) + tok + el.value.slice(start);
+      el.focus();
+      updatePreview();
+    }
+
+    function applyPreset(type) {
+      const presets = {
+        rejoin: "Hey {number}! Humari {tag} community mein naya update live hai — jaldi wapas join karo! || Hello {number}, aapka {tag} spot active hai — aaj ka update zaroor check karein! || Hi {number}! Exclusive {tag} group mein naya post aaya hai, abhi dekhein!",
+        offer: "Hello {number}! Aaj ({date}) ka special {tag} update live hai — details yahan dekhein! || Hey {number}, sirf {tag} members ke liye naya announcement ready hai — check now! || Hi {number}! Naya update live ho gaya hai, miss mat karna!",
+        followup: "Hi {number}, ek chhota sa reminder ({date}) — humara naya {tag} update check kiya aapne? Agar updates nahi chahiye to bas STOP likh dein. || Hello {number}, gentle follow-up! Naya update live hai. Opt-out ke liye STOP reply karein."
+      };
+      document.getElementById("msgFormat").value = presets[type] || presets.rejoin;
+      updatePreview();
+      addLog(`Applied '${type}' multi-variant template.`);
+      saveState();
+      renderAll();
+      setStatus("Template load ho gaya (3 anti-spam variants ke saath).");
+    }
+
+    function buildMessageForContact(contact, variantIndex = 0) {
+      const raw = document.getElementById("msgFormat").value.trim() || "Hello {number}!";
+      const variants = raw.split("||").map(s => s.trim()).filter(Boolean);
+      const chosen = variants[variantIndex % variants.length];
+      const todayStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+      let msg = chosen
+        .replace(/\{number\}/gi, "+" + contact.num)
+        .replace(/\{tag\}/gi, contact.tag || "VIP")
+        .replace(/\{date\}/gi, todayStr);
+
+      const posterUrl = document.getElementById("posterUrl").value.trim();
+      if (posterUrl) msg += `\n\nPoster: ${posterUrl}`;
+      return { text: msg, variantNum: (variantIndex % variants.length) + 1 };
+    }
+
+    function updatePreview() {
+      const sampleContact = state.contacts[0] || { num: "917740848000", tag: "VIP" };
+      const built = buildMessageForContact(sampleContact, variantCursor);
+      document.getElementById("waBubbleText").textContent = built.text;
+      document.getElementById("previewMeta").textContent = `${built.text.length} chars • Variant #${built.variantNum}`;
+    }
+
+    function convertToPng(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width;
+            canvas.height = img.height;
+            canvas.getContext("2d").drawImage(img, 0, 0);
+            canvas.toBlob(b => b ? resolve(b) : reject(), "image/png");
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function copyPosterToClipboard() {
+      if (!posterBlob || !navigator.clipboard || !window.ClipboardItem) return false;
+      try {
+        const pngBlob = posterBlob.type === "image/png" ? posterBlob : await convertToPng(posterBlob);
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    async function handlePoster(e) {
+      const file = e.target.files[0];
+      const prev = document.getElementById("posterPreview");
+      const bubbleImg = document.getElementById("waBubbleImg");
+      const status = document.getElementById("posterStatus");
+
+      if (!file) return;
+      posterBlob = file;
+      const objUrl = URL.createObjectURL(file);
+      prev.src = objUrl;
+      prev.style.display = "block";
+      bubbleImg.src = objUrl;
+      bubbleImg.style.display = "block";
+
+      const copied = await copyPosterToClipboard();
+      status.textContent = copied
+        ? `Uploaded: ${file.name} (${Math.round(file.size / 1024)} KB) — Clipboard par copy ho gayi (WhatsApp mein Ctrl/Cmd+V karein).`
+        : `Uploaded: ${file.name} (${Math.round(file.size / 1024)} KB) — Preview ready hai.`;
+      addLog(`Poster uploaded: ${file.name}`);
+      saveState();
+      renderLogs();
+    }
+
+    async function copyImageNow() {
+      if (!posterBlob) {
+        setStatus("Pehle koi image upload karo.");
+        return;
+      }
+      const ok = await copyPosterToClipboard();
+      setStatus(ok ? "Poster image clipboard par copy ho gayi!" : "Browser ne clipboard image copy block ki — WhatsApp mein direct drag/attach karein.");
+    }
+
+    function removePoster() {
+      posterBlob = null;
+      document.getElementById("posterFile").value = "";
+      document.getElementById("posterPreview").style.display = "none";
+      document.getElementById("waBubbleImg").style.display = "none";
+      document.getElementById("posterStatus").textContent = "Image hata di gayi.";
+    }
+
+    function copyFormattedPreview() {
+      const text = document.getElementById("waBubbleText").textContent;
+      navigator.clipboard?.writeText(text);
+      setStatus("Formatted message clipboard par copy ho gaya.");
+    }
+
+    function remainingLockMs(num, now = Date.now()) {
+      const lockStart = state.locks[num];
+      if (!lockStart) return 0;
+      return Math.max(0, lockStart + getLockDurationMs() - now);
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.ceil(ms / 1000);
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${h}h ${m}m ${s}s`;
+    }
+
+    function todaySentCount(now = Date.now()) {
+      const d = new Date(now);
+      d.setHours(0, 0, 0, 0);
+      const cutoff = d.getTime();
+      state.sentLog = state.sentLog.filter(ts => ts >= cutoff);
+      return state.sentLog.length;
+    }
+
+    function isQuietHoursIST() {
+      const istHour = Number(new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Kolkata", hour: "numeric", hour12: false
+      }).format(new Date()));
+      return istHour >= 22 || istHour < 8;
+    }
+
+    async function sendToNumber(num) {
+      const now = Date.now();
+      const contact = state.contacts.find(c => c.num === num);
+      if (!contact || contact.optOut) return;
+      if (remainingLockMs(num, now) > 0) return;
+
+      const quietMode = document.getElementById("quietGuard").value;
+      if (isQuietHoursIST() && quietMode === "block") {
+        setStatus("Quiet Hours Guard active (10 PM – 8 AM IST). Subah bhejna safe rahega.");
+        return;
+      }
+
+      const cap = parseInt(document.getElementById("dailyCap").value, 10) || 40;
+      if (todaySentCount(now) >= cap) {
+        setStatus(`Daily Cap (${cap}) poora ho gaya hai. Spam se bachne ke liye aaj aur send block hain.`);
+        return;
+      }
+
+      const gapSec = parseInt(document.getElementById("gapSec").value, 10) || 15;
+      const elapsed = (now - lastClickTime) / 1000;
+      if (lastClickTime && elapsed < gapSec) {
+        const wait = Math.ceil(gapSec - elapsed);
+        setStatus(`Anti-Spam Gap Alert: Agla message bhejne se pehle ${wait}s rukein.`);
+        return;
+      }
+
+      lastClickTime = now;
+      state.locks[num] = now;
+      state.sentLog.push(now);
+
+      const copiedImg = await copyPosterToClipboard();
+      const built = buildMessageForContact(contact, variantCursor++);
+      const waUrl = `https://wa.me/${num}?text=${encodeURIComponent(built.text)}`;
+
+      addLog(`Sent redirect -> +${num} (Variant #${built.variantNum}, 5h lock started${copiedImg ? ", poster copied" : ""})`);
+      saveState();
+      renderAll();
+
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      setStatus(`+${num} ke liye WhatsApp open ho gaya aur ${document.getElementById("lockHours").value}h lock lag gaya.${copiedImg ? " Poster clipboard mein ready hai (Ctrl/Cmd+V)." : ""}`);
+    }
+
+    function sendNextReady() {
+      const now = Date.now();
+      const next = state.contacts.find(c => !c.optOut && remainingLockMs(c.num, now) === 0);
+      if (!next) {
+        setStatus("Abhi koi unlocked/ready contact available nahi hai.");
+        return;
+      }
+      sendToNumber(next.num);
+    }
+
+    function unlockSingle(num) {
+      delete state.locks[num];
+      addLog(`Unlocked single number: +${num}`);
+      saveState();
+      renderAll();
+      setStatus(`+${num} ka lock hata diya gaya.`);
+    }
+
+    function clearAllLocks() {
+      state.locks = {};
+      addLog("Reset all 5-hour locks.");
+      saveState();
+      renderAll();
+      setStatus("Sabhi numbers ke 5-hour locks reset kar diye gaye.");
+    }
+
+    function toggleOptOut(num) {
+      const c = state.contacts.find(x => x.num === num);
+      if (!c) return;
+      c.optOut = !c.optOut;
+      addLog(`${c.optOut ? "Marked Opt-Out" : "Restored Active"}: +${num}`);
+      saveState();
+      renderAll();
+    }
+
+    function deleteContact(num) {
+      state.contacts = state.contacts.filter(c => c.num !== num);
+      delete state.locks[num];
+      saveState();
+      renderAll();
+    }
+
+    function copyAllReadyNumbers() {
+      const now = Date.now();
+      const ready = state.contacts
+        .filter(c => !c.optOut && remainingLockMs(c.num, now) === 0)
+        .map(c => "+" + c.num);
+      navigator.clipboard?.writeText(ready.join("\n"));
+      setStatus(`${ready.length} ready +91 numbers clipboard par copy ho gaye.`);
+    }
+
+    function exportReadyCSV() {
+      const now = Date.now();
+      const rows = ["number,tag,status,remaining_lock"];
+      state.contacts.forEach(c => {
+        const rem = remainingLockMs(c.num, now);
+        const st = c.optOut ? "opt_out" : (rem > 0 ? "locked" : "ready");
+        rows.push(`+${c.num},${c.tag},${st},${rem > 0 ? formatDuration(rem) : "0"}`);
+      });
+      const blob = new Blob([rows.join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "metapulse_contacts.csv";
+      a.click();
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "metapulse_studio_backup.json";
+      a.click();
+    }
+
+    function restoreBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.contacts)) {
+            state = { contacts: parsed.contacts, locks: parsed.locks || {}, sentLog: parsed.sentLog || [], logs: parsed.logs || [] };
+            saveState();
+            renderAll();
+            setStatus("Backup JSON successfully restore ho gaya.");
+          }
+        } catch {
+          setStatus("Invalid JSON backup file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearLogs() {
+      state.logs = [];
+      saveState();
+      renderLogs();
+    }
+
+    function setStatus(msg) {
+      document.getElementById("statusBar").textContent = msg;
+    }
+
+    function updateSafetyHealth(todayCount, cap) {
+      const gap = parseInt(document.getElementById("gapSec").value, 10) || 15;
+      const variants = (document.getElementById("msgFormat").value || "").split("||").filter(s => s.trim()).length;
+      let score = 70;
+      if (gap >= 15) score += 10;
+      if (cap <= 50) score += 8;
+      if (variants >= 2) score += 8;
+      if (!isQuietHoursIST()) score += 4;
+      score = Math.min(100, Math.max(40, score - Math.floor((todayCount / Math.max(1, cap)) * 12)));
+
+      document.getElementById("stHealth").textContent = `${score}%`;
+      document.getElementById("healthBar").style.width = `${score}%`;
+      document.getElementById("healthLabel").textContent = score >= 80 ? "Low Risk — Safe Pacing" : "Moderate — Slow Down Pace";
+      document.getElementById("stWindow").textContent = isQuietHoursIST() ? "Quiet Hours (IST)" : "Optimal IST Window";
+      document.getElementById("stCapNote").textContent = `Cap: ${cap} / day`;
+    }
+
+    function renderLogs() {
+      const box = document.getElementById("auditLog");
+      if (!state.logs.length) {
+        box.innerHTML = `<div style="color:#94a3b8;">[SYSTEM] Console ready — kisi bhi send ya action ka log yahan live aayega.</div>`;
+        return;
+      }
+      box.innerHTML = state.logs.map(l => `<div class="log-line">${l}</div>`).join("");
+    }
+
+    function renderFeatureCatalog() {
+      const q = (document.getElementById("featSearch")?.value || "").toLowerCase().trim();
+      const grid = document.getElementById("featGrid");
+      const filtered = FEATURE_LIST.filter(([t, d]) => !q || t.toLowerCase().includes(q) || d.toLowerCase().includes(q));
+      document.getElementById("featTotalPill").textContent = `${filtered.length} Active Modules`;
+      grid.innerHTML = filtered.map(([title, desc]) => `
+        <div class="feat-item">
+          <strong>${title}</strong>
+          <p>${desc}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderAll() {
+      const now = Date.now();
+      const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
+      const fStatus = document.getElementById("filterStatus").value;
+      const fTag = document.getElementById("filterTag").value;
+      const lockHrs = document.getElementById("lockHours").value || 5;
+
+      let lockedCount = 0;
+      let optOutCount = 0;
+
+      state.contacts.forEach(c => {
+        if (c.optOut) optOutCount++;
+        else if (remainingLockMs(c.num, now) > 0) lockedCount++;
+      });
+
+      const filtered = state.contacts.filter(c => {
+        const rem = remainingLockMs(c.num, now);
+        const isLocked = rem > 0;
+        if (q && !c.num.includes(q) && !(c.tag || "").toLowerCase().includes(q)) return false;
+        if (fTag !== "all" && c.tag !== fTag) return false;
+        if (fStatus === "ready" && (c.optOut || isLocked)) return false;
+        if (fStatus === "locked" && (c.optOut || !isLocked)) return false;
+        if (fStatus === "optout" && !c.optOut) return false;
+        return true;
+      });
+
+      const listEl = document.getElementById("queueList");
+      listEl.innerHTML = "";
+
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="16" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+              <path d="M8 10H16M8 14H13" stroke="#0369a1" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <strong>Abhi Contact Queue Empty Hai</strong>
+            <p>Left box mein numbers paste karke "Load &amp; Format (+91)" dabayein ya turant test karne ke liye sample numbers load karein.</p>
+            <button onclick="loadSample()">Load Sample Numbers Now</button>
+          </div>
+        `;
+      }
+
+      filtered.forEach(c => {
+        const rem = remainingLockMs(c.num, now);
+        const isLocked = rem > 0;
+
+        const row = document.createElement("div");
+        row.className = "item" + (c.optOut ? " opted-out" : (isLocked ? " locked" : ""));
+        row.innerHTML = `
+          <div>
+            <div class="num">+${c.num} <span class="tag-chip">${c.tag || "VIP"}</span></div>
+            <div class="meta">${
+              c.optOut
+                ? `<span class="badge-out">Opt-Out / Do Not Message</span>`
+                : isLocked
+                  ? `<span class="badge-lock">Locked for ${formatDuration(rem)}</span>`
+                  : `<span class="badge-ok">Ready to send</span>`
+            }</div>
+          </div>
+          <div class="actions">
+            ${isLocked && !c.optOut ? `<button class="sm sec" onclick="unlockSingle('${c.num}')">Unlock</button>` : ""}
+            <button class="sm ${c.optOut ? "ok" : "warn"}" onclick="toggleOptOut('${c.num}')">${c.optOut ? "Activate" : "Opt-Out"}</button>
+            <button class="sm danger" onclick="deleteContact('${c.num}')">✕</button>
+            <button ${(isLocked || c.optOut) ? "disabled" : ""} onclick="sendToNumber('${c.num}')">
+              ${c.optOut ? "Blocked" : (isLocked ? `Locked (${lockHrs}h)` : "Send")}
+            </button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+
+      const total = state.contacts.length;
+      const ready = Math.max(0, total - lockedCount - optOutCount);
+      const today = todaySentCount(now);
+      const cap = parseInt(document.getElementById("dailyCap").value, 10) || 40;
+
+      document.getElementById("stTotal").textContent = total;
+      document.getElementById("stReady").textContent = ready;
+      document.getElementById("stLocked").textContent = lockedCount;
+      document.getElementById("stToday").textContent = today;
+      document.getElementById("stOptOut").textContent = optOutCount;
+      document.getElementById("queueCountBadge").textContent = `${filtered.length} / ${total} contacts`;
+
+      updateSafetyHealth(today, cap);
+      updatePreview();
+      renderLogs();
+    }
+
+    renderFeatureCatalog();
+    renderAll();
+    setInterval(renderAll, 1000);
+  </script>
+</body>
+</html>
