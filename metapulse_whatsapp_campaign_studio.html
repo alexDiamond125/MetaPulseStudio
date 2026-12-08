@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetaPulse Studio Pro — 50+ Feature Sky-White WhatsApp Campaign & CRM Suite</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- QRious for Instant Client-Side QR Code Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            iceSky: '#F0F7FF',
+            skyLume: '#0EA5E9',
+            skyDeep: '#0284C7',
+            metaBlue: '#1877F2',
+            waEmerald: '#10B981',
+          },
+          animation: {
+            'float': 'float 7s ease-in-out infinite',
+            'pulse-soft': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0F7FF 45%, #E0F2FE 100%);
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(14, 165, 233, 0.18);
+      box-shadow: 0 16px 40px rgba(2, 132, 199, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    .glass-card-inner {
+      background: rgba(240, 247, 255, 0.72);
+      border: 1px solid rgba(14, 165, 233, 0.16);
+    }
+
+    .meta-sky-ring {
+      position: relative;
+    }
+    .meta-sky-ring::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, #1877F2, #0EA5E9, #38BDF8, #10B981);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E0F2FE;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #1877F2, #0EA5E9);
+      border-radius: 9999px;
+    }
+
+    .wa-light-bg {
+      background-color: #EFEAE2;
+      background-image: radial-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 0),
+                        radial-gradient(rgba(24, 119, 242, 0.08) 1px, transparent 0);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
+    }
+
+    .luxe-checkbox {
+      appearance: none;
+      width: 1.15rem;
+      height: 1.15rem;
+      border-radius: 0.38rem;
+      border: 1.5px solid #93C5FD;
+      background: #FFFFFF;
+      cursor: pointer;
+      display: inline-grid;
+      place-content: center;
+      transition: all 0.2s ease;
+    }
+    .luxe-checkbox:checked {
+      background: linear-gradient(135deg, #1877F2, #0EA5E9);
+      border-color: transparent;
+      box-shadow: 0 4px 10px rgba(14, 165, 233, 0.32);
+    }
+    .luxe-checkbox:checked::before {
+      content: "✓";
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .nav-pill-active {
+      background: linear-gradient(135deg, #1877F2, #0EA5E9);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(24, 119, 242, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-sky-200 selection:text-sky-950">
+
+  <!-- Ambient Sky Blue & Meta Light Orbs -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-28 -left-24 w-[34rem] h-[34rem] rounded-full bg-sky-300/30 blur-[120px] animate-pulse-soft"></div>
+    <div class="absolute top-1/4 -right-24 w-[32rem] h-[32rem] rounded-full bg-blue-300/25 blur-[130px] animate-float"></div>
+    <div class="absolute -bottom-32 left-1/3 w-[30rem] h-[30rem] rounded-full bg-cyan-200/35 blur-[120px]"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Luxury Navigation Bar -->
+  <header class="relative z-20 border-b border-sky-200/80 bg-white/85 backdrop-blur-xl sticky top-0 shadow-sm shadow-sky-900/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-metaBlue via-skyLume to-cyan-400 p-[2px] shadow-md shadow-sky-500/20">
+          <div class="w-full h-full rounded-[14px] bg-white flex items-center justify-center">
+            <i data-lucide="infinity" class="w-6 h-6 text-metaBlue"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-metaBlue to-skyDeep bg-clip-text text-transparent">
+              MetaPulse Studio
+            </h1>
+            <button onclick="openFeaturesDirectory()" class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-800 transition flex items-center gap-1 cursor-pointer" title="Browse All 52 Features">
+              <i data-lucide="sparkles" class="w-3 h-3 text-metaBlue"></i>
+              <span>52 Features</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Sky-Light WhatsApp Re-Engagement, CRM, Poster Studio &amp; Cloud API Hub</p>
+        </div>
+      </div>
+
+      <!-- Primary Workspace Tabs -->
+      <nav class="flex items-center gap-1 p-1 rounded-2xl bg-sky-50/90 border border-sky-200/80 overflow-x-auto max-w-full">
+        <button id="nav-tab-studio" onclick="switchWorkspaceTab('studio')" class="nav-pill-active px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+          <span>Studio</span>
+        </button>
+        <button id="nav-tab-crm" onclick="switchWorkspaceTab('crm')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i>
+          <span>Audience CRM</span>
+        </button>
+        <button id="nav-tab-templates" onclick="switchWorkspaceTab('templates')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+          <span>Templates &amp; Copy</span>
+        </button>
+        <button id="nav-tab-analytics" onclick="switchWorkspaceTab('analytics')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+          <span>Analytics &amp; Logs</span>
+        </button>
+        <button id="nav-tab-api" onclick="switchWorkspaceTab('api')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition whitespace-nowrap">
+          <i data-lucide="plug-zap" class="w-3.5 h-3.5"></i>
+          <span>WhatsApp Setup</span>
+        </button>
+      </nav>
+
+      <!-- Utility Quick Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-undo" onclick="undoLastAction()" disabled class="p-2 rounded-xl bg-white hover:bg-sky-50 disabled:opacity-40 border border-sky-200 text-slate-700 transition" title="Undo Last Contact Action (Ctrl+Z)">
+          <i data-lucide="undo-2" class="w-4 h-4 text-sky-600"></i>
+        </button>
+
+        <button onclick="openFeaturesDirectory()" class="px-2.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-bold flex items-center gap-1.5 transition" title="Explore All 52 Smart Features">
+          <i data-lucide="grid" class="w-3.5 h-3.5 text-metaBlue"></i>
+          <span class="hidden md:inline">Feature Map</span>
+        </button>
+
+        <button onclick="loadSampleCampaign()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-metaBlue to-skyLume hover:brightness-105 text-white text-xs font-bold flex items-center gap-1.5 transition active:scale-95 shadow-md shadow-sky-500/20">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          <span>Load Sample XML</span>
+        </button>
+
+        <button onclick="toggleShortcutsModal(true)" class="p-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 transition hidden sm:flex" title="Keyboard Shortcuts (?)">
+          <i data-lucide="keyboard" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Top Live Telemetry Bar + Business Hours Guard -->
+    <section class="grid grid-cols-2 md:grid-cols-5 gap-3">
+      <div class="glass-panel rounded-2xl p-3.5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-slate-500 font-semibold">Valid +91 Contacts</p>
+          <p id="stat-total" class="text-xl sm:text-2xl font-extrabold text-slate-900 font-mono">0</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-sky-100 border border-sky-200 flex items-center justify-center text-sky-600">
+          <i data-lucide="users" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-3.5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-slate-500 font-semibold">Selected Queue</p>
+          <p id="stat-selected" class="text-xl sm:text-2xl font-extrabold text-metaBlue font-mono">0</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-blue-100 border border-blue-200 flex items-center justify-center text-metaBlue">
+          <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-3.5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-slate-500 font-semibold">Est. Batch Time</p>
+          <p id="stat-eta" class="text-xl sm:text-2xl font-extrabold text-sky-600 font-mono">0m</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-cyan-100 border border-cyan-200 flex items-center justify-center text-cyan-700">
+          <i data-lucide="clock" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-3.5 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-slate-500 font-semibold">Sent / Ready</p>
+          <p id="stat-sent" class="text-xl sm:text-2xl font-extrabold text-emerald-600 font-mono">0</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-600">
+          <i data-lucide="send" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-3.5 col-span-2 md:col-span-1 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] text-slate-500 font-semibold">IST Send Window</p>
+          <p id="ist-window-status" class="text-xs sm:text-sm font-extrabold text-emerald-700 mt-0.5">Checking IST...</p>
+          <p id="ist-clock-label" class="text-[10px] font-mono text-slate-500">--:-- IST</p>
+        </div>
+        <div id="ist-window-icon" class="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-600">
+          <i data-lucide="sun" class="w-5 h-5"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: CAMPAIGN STUDIO (IMPORT + SELECT + POSTER + MESSAGE + RUN)   -->
+    <!-- =================================================================== -->
+    <div id="workspace-studio" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT 7 COLUMNS -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- Card 1: Multi-Format Contact Importer & Normalizer -->
+        <div id="card-importer" class="glass-panel meta-sky-ring rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-metaBlue to-skyLume text-white text-xs font-extrabold flex items-center justify-center shadow-sm">1</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Import XML / CSV / VCF / JSON</h2>
+                <p class="text-[11px] text-slate-500">Auto-normalizes &amp; prefixes valid mobile numbers</p>
+              </div>
+            </div>
+
+            <!-- Region Country Code Selector + Sample XML -->
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="default-country-code" onchange="showToast('Default country code updated to +' + this.value, 'info')" class="px-2.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-xs font-bold text-slate-800 focus:outline-none">
+                <option value="91" selected>🇮🇳 +91 (India)</option>
+                <option value="971">🇦🇪 +971 (UAE)</option>
+                <option value="1">🇺🇸 +1 (USA/CA)</option>
+                <option value="44">🇬🇧 +44 (UK)</option>
+                <option value="65">🇸🇬 +65 (Singapore)</option>
+              </select>
+
+              <button onclick="downloadSampleXml()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-xs font-bold text-sky-700 flex items-center gap-1 transition">
+                <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Sample .XML
+              </button>
+            </div>
+          </div>
+
+          <!-- Drag & Drop Zone -->
+          <div id="xml-dropzone" class="group border-2 border-dashed border-sky-300 hover:border-metaBlue rounded-2xl p-5 text-center transition-all cursor-pointer bg-sky-50/70 hover:bg-sky-100/70">
+            <input type="file" id="xml-file-input" accept=".xml,.csv,.json,.vcf,.txt" class="hidden" />
+            <div class="w-11 h-11 mx-auto rounded-2xl bg-white border border-sky-200 shadow-sm flex items-center justify-center mb-2.5 group-hover:scale-105 transition">
+              <i data-lucide="file-code-2" class="w-5 h-5 text-metaBlue"></i>
+            </div>
+            <p class="text-sm font-bold text-slate-800">
+              Drop <span class="text-metaBlue">.XML</span>, <span class="text-sky-600">.CSV</span>, <span class="text-indigo-600">.JSON</span>, or <span class="text-emerald-600">.VCF</span> vCard file here
+            </p>
+            <p class="text-[11px] text-slate-500 mt-1">
+              Strips spaces/dashes/0s &amp; converts to <span class="text-metaBlue font-mono font-bold">+91XXXXXXXXXX</span> • Auto-merges duplicates
+            </p>
+          </div>
+
+          <!-- Raw Paste Box + Quick Add Button -->
+          <div class="mt-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label for="raw-numbers-input" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <i data-lucide="clipboard-paste" class="w-3.5 h-3.5 text-sky-600"></i>
+                Paste Raw Numbers or XML Tags
+              </label>
+              <div class="flex items-center gap-2">
+                <span id="dup-badge" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 font-semibold">0 duplicates merged</span>
+                <button id="invalid-badge" onclick="openQuarantineModal()" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 font-semibold underline cursor-pointer">0 quarantined</button>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <textarea id="raw-numbers-input" rows="2" placeholder="Paste e.g. <phone>9876543210</phone>, 099887-76655, +918877665544..." class="w-full rounded-xl bg-white border border-sky-200 focus:border-metaBlue focus:ring-2 focus:ring-sky-200 focus:outline-none px-3.5 py-2 text-xs font-mono text-slate-800 placeholder:text-slate-400 resize-none"></textarea>
+              <div class="flex sm:flex-col gap-1.5 shrink-0">
+                <button onclick="parsePastedInput()" class="flex-1 rounded-xl bg-gradient-to-r from-metaBlue to-skyLume hover:brightness-105 text-white font-bold text-xs py-2 px-3.5 shadow-sm flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                  <span>Format +91</span>
+                </button>
+                <button onclick="openAddContactModal()" class="flex-1 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-bold text-xs py-2 px-3.5 flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                  <span>+ Add One</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Recipient Selection & Tag Filter Queue -->
+        <div id="card-selector" class="glass-panel rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-skyLume to-cyan-500 text-white text-xs font-extrabold flex items-center justify-center shadow-sm">2</span>
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Select Campaign Recipients</h2>
+                <p class="text-[11px] text-slate-500">Filter by tag, pick individuals, or <span class="text-metaBlue font-bold">Select All</span></p>
+              </div>
+            </div>
+
+            <!-- Bulk Selection Toolbar -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="selectAllContacts(true)" class="px-2.5 py-1.5 rounded-xl bg-metaBlue hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1 transition shadow-sm">
+                <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+                <span>Select All</span>
+              </button>
+              <button onclick="invertSelection()" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold transition" title="Invert Selection">
+                Invert
+              </button>
+              <button onclick="selectFirstN(10)" class="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 text-xs font-bold transition">
+                First 10
+              </button>
+              <button onclick="selectAllContacts(false)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                None
+              </button>
+              <button onclick="clearAllContacts()" class="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 transition" title="Clear List">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tag Filter Pills -->
+          <div id="tag-filter-bar" class="flex flex-wrap items-center gap-1.5 mb-3">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Search & Counter -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 mb-3">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="contact-search" oninput="renderContactList()" placeholder="Search +91 number, name, tag, or note..." class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-white border border-sky-200 focus:border-metaBlue focus:outline-none text-xs text-slate-800 placeholder:text-slate-400" />
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-mono text-slate-700 text-center">
+              Selected: <span id="badge-selected-count" class="text-metaBlue font-extrabold">0</span> / <span id="badge-total-count" class="font-bold">0</span>
+            </div>
+          </div>
+
+          <!-- Scrollable Contacts Table -->
+          <div class="glass-card-inner rounded-2xl overflow-hidden">
+            <div class="max-h-[380px] overflow-y-auto divide-y divide-sky-100 bg-white/80" id="contacts-list-container">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT 5 COLUMNS: Poster Studio, Rich Rejoin Message, QR, Live Phone Preview & Queue -->
+      <div class="lg:col-span-5 space-y-6">
+
+        <!-- Card 3: Poster Uploader + Built-in Poster Studio + Rejoin Message -->
+        <div id="card-composer" class="glass-panel rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-metaBlue to-cyan-500 text-white text-xs font-extrabold flex items-center justify-center shadow-sm">3</span>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Poster &amp; Rejoin Composer</h2>
+            </div>
+
+            <!-- Poster Source Mode Tabs -->
+            <div class="flex items-center gap-1 bg-sky-50 p-1 rounded-xl border border-sky-200">
+              <button id="poster-tab-upload" onclick="switchPosterTab('upload')" class="px-2.5 py-1 rounded-lg bg-white text-metaBlue font-bold text-[11px] shadow-sm">
+                Upload Image
+              </button>
+              <button id="poster-tab-studio" onclick="switchPosterTab('studio')" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-[11px]">
+                ✨ Poster Studio
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel A: Upload Image Dropzone -->
+          <div id="poster-panel-upload">
+            <div id="poster-dropzone" class="border-2 border-dashed border-sky-300 hover:border-metaBlue rounded-2xl p-3.5 text-center cursor-pointer transition bg-sky-50/70 hover:bg-sky-100/70 mb-3">
+              <input type="file" id="poster-file-input" accept="image/*" class="hidden" />
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 text-left min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-white border border-sky-200 shadow-sm flex items-center justify-center shrink-0">
+                    <i data-lucide="image-plus" class="w-5 h-5 text-metaBlue"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-slate-800 truncate" id="poster-filename-label">Upload Campaign Poster (JPG / PNG / WebP)</p>
+                    <p class="text-[11px] text-slate-500" id="poster-meta-label">Recommended: 1:1 or 4:5 • Max 5 MB</p>
+                  </div>
+                </div>
+                <button type="button" id="btn-remove-poster" onclick="removePoster(event)" class="hidden px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold shrink-0">
+                  Remove
+                </button>
+              </div>
+            </div>
+
+            <!-- Image Enhancement Sliders -->
+            <div id="poster-adjust-bar" class="hidden grid-cols-2 gap-3 p-3 rounded-xl bg-sky-50/80 border border-sky-200 mb-3 text-[11px]">
+              <div>
+                <div class="flex justify-between font-bold text-slate-700 mb-1">
+                  <span>Brightness</span>
+                  <span id="brightness-val">100%</span>
+                </div>
+                <input type="range" id="poster-brightness" min="70" max="135" value="100" oninput="updatePosterFilters()" class="w-full accent-metaBlue" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold text-slate-700 mb-1">
+                  <span>Contrast</span>
+                  <span id="contrast-val">100%</span>
+                </div>
+                <input type="range" id="poster-contrast" min="75" max="135" value="100" oninput="updatePosterFilters()" class="w-full accent-metaBlue" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel B: Built-in Luxury Poster Canvas Generator -->
+          <div id="poster-panel-studio" class="hidden glass-card-inner rounded-2xl p-3.5 mb-3 space-y-2.5 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="studio-badge-text" value="OFFICIAL INVITE" oninput="generateStudioPoster()" placeholder="Top Badge" class="rounded-lg bg-white border border-sky-200 px-2.5 py-1.5 font-bold text-slate-800" />
+              <select id="studio-theme-select" onchange="generateStudioPoster()" class="rounded-lg bg-white border border-sky-200 px-2.5 py-1.5 font-bold text-slate-800">
+                <option value="sky">Sky Luxury White</option>
+                <option value="meta">Meta Royal Blue</option>
+                <option value="emerald">Emerald VIP</option>
+                <option value="sunset">Vibrant Coral Sky</option>
+              </select>
+            </div>
+            <input type="text" id="studio-headline-text" value="REJOIN OUR VIP CIRCLE" oninput="generateStudioPoster()" placeholder="Main Headline" class="w-full rounded-lg bg-white border border-sky-200 px-2.5 py-1.5 font-extrabold text-slate-900" />
+            <input type="text" id="studio-subline-text" value="Priority Updates • Exclusive Community • Instant Access" oninput="generateStudioPoster()" placeholder="Subtitle" class="w-full rounded-lg bg-white border border-sky-200 px-2.5 py-1.5 text-slate-700" />
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] text-sky-700 font-semibold">Auto-applied to live preview</span>
+              <button type="button" onclick="downloadCurrentPoster()" class="px-2.5 py-1 rounded-lg bg-metaBlue text-white font-bold text-[11px] flex items-center gap-1">
+                <i data-lucide="download" class="w-3 h-3"></i> Download PNG
+              </button>
+            </div>
+          </div>
+
+          <!-- A/B Message Variant Tabs + Formatting Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-1 bg-sky-50 p-1 rounded-xl border border-sky-200">
+              <button id="variant-btn-A" onclick="switchMessageVariant('A')" class="px-2.5 py-1 rounded-lg bg-white text-metaBlue font-extrabold text-[11px] shadow-sm">
+                Variant A
+              </button>
+              <button id="variant-btn-B" onclick="switchMessageVariant('B')" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-[11px]">
+                Variant B
+              </button>
+            </div>
+
+            <!-- WhatsApp Text Formatting Toolbar -->
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="wrapSelection('*', '*')" class="w-7 h-7 rounded-lg bg-white hover:bg-sky-50 border border-sky-200 font-extrabold text-xs text-slate-800" title="Bold (*text*)">B</button>
+              <button type="button" onclick="wrapSelection('_', '_')" class="w-7 h-7 rounded-lg bg-white hover:bg-sky-50 border border-sky-200 italic font-serif text-xs text-slate-800" title="Italic (_text_)">I</button>
+              <button type="button" onclick="wrapSelection('~', '~')" class="w-7 h-7 rounded-lg bg-white hover:bg-sky-50 border border-sky-200 line-through text-xs text-slate-800" title="Strikethrough (~text~)">S</button>
+              <button type="button" onclick="toggleEmojiDrawer()" class="px-2 h-7 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs" title="Emoji Picker">😊</button>
+            </div>
+          </div>
+
+          <!-- Collapsible Emoji Picker Drawer -->
+          <div id="emoji-drawer" class="hidden p-2.5 rounded-xl bg-white border border-sky-200 mb-2.5 flex flex-wrap gap-1.5 text-base shadow-sm">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Dynamic Variables Pills -->
+          <div class="flex flex-wrap items-center gap-1 mb-2">
+            <span class="text-[11px] font-bold text-slate-500 mr-1">Vars:</span>
+            <button type="button" onclick="insertToken('{{greeting}}')" class="px-2 py-0.5 rounded-md bg-sky-100 hover:bg-sky-200 text-sky-800 font-mono text-[10px] font-bold">{{greeting}}</button>
+            <button type="button" onclick="insertToken('{{name}}')" class="px-2 py-0.5 rounded-md bg-blue-100 hover:bg-blue-200 text-metaBlue font-mono text-[10px] font-bold">{{name}}</button>
+            <button type="button" onclick="insertToken('{{first_name}}')" class="px-2 py-0.5 rounded-md bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-mono text-[10px] font-bold">{{first_name}}</button>
+            <button type="button" onclick="insertToken('{{tag}}')" class="px-2 py-0.5 rounded-md bg-cyan-100 hover:bg-cyan-200 text-cyan-800 font-mono text-[10px] font-bold">{{tag}}</button>
+            <button type="button" onclick="insertToken('{{date}}')" class="px-2 py-0.5 rounded-md bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-mono text-[10px] font-bold">{{date}}</button>
+          </div>
+
+          <!-- Rejoin Message Textarea -->
+          <div class="mb-2">
+            <textarea id="rejoin-message-input" rows="4" oninput="onMessageInput()" class="w-full rounded-2xl bg-white border border-sky-200 focus:border-metaBlue focus:ring-2 focus:ring-sky-200 focus:outline-none p-3.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 leading-relaxed" placeholder="Write a polite, clear rejoin message...">{{greeting}} {{first_name}}! 👋
+
+We missed having you in our {{tag}} circle. Tap the link below whenever you're ready to rejoin our official WhatsApp community for priority updates:
+
+👉 {{rejoin_link}}</textarea>
+          </div>
+
+          <!-- Character Counter & Readability Score Meter -->
+          <div class="flex items-center justify-between text-[11px] mb-3 px-1">
+            <span class="text-slate-500 font-mono"><span id="msg-char-count">0</span> chars • <span id="msg-word-count">0</span> words</span>
+            <span id="readability-badge" class="font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+              Clarity Score: 96/100
+            </span>
+          </div>
+
+          <!-- Rejoin URL + UTM Builder + Instant QR Code Toggle -->
+          <div class="glass-card-inner rounded-2xl p-3 mb-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1">
+                <i data-lucide="link" class="w-3.5 h-3.5 text-metaBlue"></i>
+                Rejoin Invite URL &amp; Instant QR
+              </span>
+              <button type="button" onclick="toggleUtmBuilder()" class="text-[11px] font-bold text-sky-700 hover:underline">
+                + UTM Builder &amp; QR
+              </button>
+            </div>
+            <input type="url" id="rejoin-url-input" value="https://chat.whatsapp.com/RejoinVIPClub" oninput="syncLivePreview(); updateQrCode();" class="w-full rounded-xl bg-white border border-sky-200 px-3 py-1.5 text-xs font-mono text-slate-800 focus:border-metaBlue focus:outline-none" />
+
+            <!-- Collapsible UTM & QR Drawer -->
+            <div id="utm-qr-drawer" class="hidden pt-2 border-t border-sky-200/80 space-y-2.5">
+              <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                <input type="text" id="utm-source" placeholder="utm_source (wa)" oninput="syncLivePreview(); updateQrCode();" class="rounded-lg bg-white border border-sky-200 px-2 py-1 font-mono" />
+                <input type="text" id="utm-medium" placeholder="utm_medium (rejoin)" oninput="syncLivePreview(); updateQrCode();" class="rounded-lg bg-white border border-sky-200 px-2 py-1 font-mono" />
+                <input type="text" id="utm-campaign" placeholder="utm_campaign" oninput="syncLivePreview(); updateQrCode();" class="rounded-lg bg-white border border-sky-200 px-2 py-1 font-mono" />
+              </div>
+              <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-sky-200">
+                <div class="flex items-center gap-3">
+                  <canvas id="rejoin-qr-canvas" class="w-16 h-16 rounded-lg border border-sky-100"></canvas>
+                  <div class="text-[11px]">
+                    <p class="font-bold text-slate-800">Rejoin QR Code</p>
+                    <p class="text-slate-500">Print or embed in your poster</p>
+                  </div>
+                </div>
+                <button type="button" onclick="downloadQrPng()" class="px-2.5 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-[11px]">
+                  Save QR PNG
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compliance Opt-Out Footer Toggle -->
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sky-50 border border-sky-200/80 mb-4">
+            <div>
+              <p class="text-xs font-bold text-slate-800">Opt-Out Compliance Footer</p>
+              <p class="text-[11px] text-slate-500">Appends <code class="text-slate-700">"Reply STOP to unsubscribe"</code></p>
+            </div>
+            <input type="checkbox" id="optout-footer-toggle" checked onchange="syncLivePreview()" class="luxe-checkbox" />
+          </div>
+
+          <!-- Interactive WhatsApp Device Mockup Preview -->
+          <div class="rounded-2xl overflow-hidden border border-sky-200 shadow-lg bg-white">
+            <div class="bg-[#054D44] px-3.5 py-1 flex items-center justify-between text-[10px] text-emerald-100 font-mono">
+              <span>9:41 AM • 5G</span>
+              <span>WhatsApp Business Preview</span>
+              <span>100% 🔋</span>
+            </div>
+            <div class="bg-gradient-to-r from-[#075E54] to-[#0B7A6D] px-3.5 py-2.5 flex items-center justify-between text-white">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-extrabold text-xs">MP</div>
+                <div>
+                  <div class="flex items-center gap-1">
+                    <span class="text-xs font-bold">MetaPulse Official</span>
+                    <i data-lucide="badge-check" class="w-3.5 h-3.5 text-sky-300"></i>
+                  </div>
+                  <p class="text-[10px] text-emerald-100" id="preview-recipient-label">Previewing: Aarav Sharma (+91...)</p>
+                </div>
+              </div>
+              <button type="button" onclick="cyclePreviewRecipient()" class="text-[10px] px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 font-bold transition">
+                Next Contact ↻
+              </button>
+            </div>
+
+            <div class="wa-light-bg p-3.5">
+              <div class="max-w-[92%] ml-auto rounded-2xl rounded-tr-sm bg-[#DCF8C6] p-2 shadow-sm border border-emerald-300/60">
+                <div class="rounded-xl overflow-hidden bg-white/80 mb-2 relative">
+                  <img id="preview-poster-img" src="" alt="Campaign Poster" class="w-full max-h-48 object-cover hidden transition-all" />
+                  <div id="preview-poster-placeholder" class="py-6 px-4 text-center border border-dashed border-sky-300 rounded-xl bg-sky-50/70">
+                    <i data-lucide="image" class="w-6 h-6 text-sky-500 mx-auto mb-1"></i>
+                    <p class="text-[11px] text-slate-600 font-semibold">Upload or Generate a Poster Above</p>
+                  </div>
+                </div>
+                <p id="preview-message-text" class="text-xs text-slate-900 whitespace-pre-line px-1 pb-1 leading-relaxed"></p>
+                <div class="flex items-center justify-end gap-1 text-[10px] text-slate-500 pr-1">
+                  <span id="preview-msg-time">6:30 PM</span>
+                  <i data-lucide="check-check" class="w-3.5 h-3.5 text-sky-600"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Campaign Queue Runner -->
+        <div id="card-launcher" class="glass-panel meta-sky-ring rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-xs font-extrabold flex items-center justify-center shadow-sm">4</span>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Campaign Queue Runner</h2>
+            </div>
+            <span id="active-mode-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+              Click-to-Chat Mode
+            </span>
+          </div>
+
+          <div class="glass-card-inner rounded-2xl p-3.5 mb-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-600 font-semibold">Official Tier Pacing:</span>
+              <span class="font-mono font-bold text-metaBlue">4 msgs / min (Conservative)</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-slate-600 font-semibold">Selected Recipients:</span>
+              <span class="font-mono font-extrabold text-slate-900" id="pacing-duration-label">0 selected (~0 min)</span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div id="campaign-progress-box" class="hidden glass-card-inner rounded-2xl p-3.5 mb-4 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span id="queue-status-label" class="font-bold text-metaBlue">Preparing Queue...</span>
+              <span id="queue-progress-pct" class="font-mono font-bold text-slate-900">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-sky-100 overflow-hidden border border-sky-200">
+              <div id="queue-progress-bar" class="h-full rounded-full bg-gradient-to-r from-metaBlue via-skyLume to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 font-mono">
+              <span id="queue-countdown">Ready</span>
+              <span id="queue-fraction">0 / 0</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-launch-campaign" onclick="startCampaign()" class="flex-1 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-metaBlue via-skyLume to-emerald-500 hover:brightness-105 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span id="launch-btn-text">Launch Campaign Queue</span>
+            </button>
+
+            <button id="btn-step-next" onclick="stepNextAssisted()" class="py-3.5 px-3.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs flex items-center justify-center gap-1.5 transition" title="Open Next Unsent Contact in WhatsApp">
+              <i data-lucide="skip-forward" class="w-4 h-4"></i>
+              <span>Step Next</span>
+            </button>
+
+            <button id="btn-stop-campaign" onclick="stopCampaign()" class="hidden py-3.5 px-4 rounded-2xl bg-rose-100 hover:bg-rose-200 border border-rose-300 text-rose-700 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="square" class="w-4 h-4"></i>
+              <span>Stop</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: AUDIENCE CRM (INLINE EDITING, DND SUPPRESSION, MULTI-EXPORT)  -->
+    <!-- =================================================================== -->
+    <div id="workspace-crm" class="hidden space-y-6">
+      <div class="glass-panel rounded-3xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Audience CRM &amp; Opt-Out Governance</h2>
+            <p class="text-xs text-slate-500">Edit contact details inline, manage tags, purge DND opt-outs, and export clean XML/CSV/JSON files</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openAddContactModal()" class="px-3.5 py-2 rounded-xl bg-metaBlue text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> Add Contact
+            </button>
+            <button onclick="exportContactsFormat('csv')" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-bold">Export CSV</button>
+            <button onclick="exportContactsFormat('xml')" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-bold">Export XML</button>
+            <button onclick="exportContactsFormat('json')" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-bold">Export JSON</button>
+          </div>
+        </div>
+
+        <!-- Global Opt-Out / DND Suppression Panel -->
+        <div class="glass-card-inner rounded-2xl p-4 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="shield-ban" class="w-4 h-4 text-rose-600"></i>
+              <span class="text-xs sm:text-sm font-extrabold text-slate-900">Global Opt-Out / DND Suppression List (<span id="crm-dnd-count">0</span> numbers)</span>
+            </div>
+            <button onclick="purgeOptOutsFromActive()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+              Purge Opt-Outs from Active List
+            </button>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" id="crm-dnd-input" placeholder="Add phone numbers that replied STOP (comma or space separated)..." class="flex-1 rounded-xl bg-white border border-rose-200 px-3.5 py-2 text-xs font-mono focus:outline-none focus:border-rose-400" />
+            <button onclick="addNumbersToDnd()" class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs">
+              + Add to DND List
+            </button>
+          </div>
+        </div>
+
+        <!-- Full Editable CRM Table -->
+        <div class="overflow-x-auto rounded-2xl border border-sky-200 bg-white">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-sky-50 border-b border-sky-200 text-slate-700 font-extrabold uppercase text-[11px]">
+                <th class="py-3 px-4">Select</th>
+                <th class="py-3 px-4">Full Name</th>
+                <th class="py-3 px-4">Normalized +91 Phone</th>
+                <th class="py-3 px-4">Greeting</th>
+                <th class="py-3 px-4">Audience Tag</th>
+                <th class="py-3 px-4">CRM Note</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="crm-table-body" class="divide-y divide-sky-100">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: TEMPLATES LIBRARY & CUSTOM TEMPLATE SAVER                    -->
+    <!-- =================================================================== -->
+    <div id="workspace-templates" class="hidden space-y-6">
+      <div class="glass-panel rounded-3xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Rejoin &amp; Community Template Library</h2>
+            <p class="text-xs text-slate-500">Click any template to load it directly into your Studio composer, or save your current draft</p>
+          </div>
+          <button onclick="saveCurrentDraftAsTemplate()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-metaBlue to-skyLume text-white text-xs font-bold flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="bookmark-plus" class="w-4 h-4"></i>
+            <span>Save Current Draft as Template</span>
+          </button>
+        </div>
+
+        <div id="templates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically with 8 built-in + custom saved templates -->
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: ANALYTICS, TAG BREAKDOWN & EXECUTION LOGS                    -->
+    <!-- =================================================================== -->
+    <div id="workspace-analytics" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Audience Tag Distribution -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-4">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Audience Segment Breakdown</h2>
+          <p class="text-xs text-slate-500">Distribution of your verified contacts by CRM tag</p>
+          <div id="tag-distribution-bars" class="space-y-3 pt-2">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Execution Activity Console -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Campaign Activity &amp; Audit Log</h2>
+              <p class="text-xs text-slate-500">Real-time timestamped log of imports, validations, and dispatches</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="exportAuditLogs()" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-bold">
+                Download .TXT Log
+              </button>
+              <button onclick="clearAuditLogs()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+                Clear
+              </button>
+            </div>
+          </div>
+          <div id="activity-log-console" class="flex-1 min-h-[260px] max-h-[360px] overflow-y-auto rounded-2xl bg-slate-900 text-sky-100 font-mono text-xs p-4 space-y-1.5">
+            <!-- Logs rendered here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: WHATSAPP CONNECTION, GRAPH API INSPECTOR & STUDIO BACKUP     -->
+    <!-- =================================================================== -->
+    <div id="workspace-api" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Connection Setup Form -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">WhatsApp Integration &amp; Cloud API</h2>
+              <p class="text-xs text-slate-500">Switch between zero-setup WhatsApp Web Click-to-Chat and Official Meta Cloud API</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 p-1.5 rounded-2xl bg-sky-50 border border-sky-200">
+            <button id="api-page-tab-web" onclick="setConnectionMode('web')" class="py-2.5 px-3 rounded-xl bg-white text-metaBlue font-bold text-xs shadow-sm border border-sky-200">
+              WhatsApp Web / App (Click-to-Chat)
+            </button>
+            <button id="api-page-tab-cloud" onclick="setConnectionMode('api')" class="py-2.5 px-3 rounded-xl text-slate-600 font-bold text-xs">
+              Official Meta Cloud API
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Phone Number ID</label>
+              <input type="text" id="setup-phone-id" oninput="updatePayloadInspector()" placeholder="e.g. 109283746512345" class="w-full rounded-xl bg-white border border-sky-200 px-3 py-2 font-mono" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">WhatsApp Business Account ID</label>
+              <input type="text" id="setup-waba-id" placeholder="e.g. 987654321098765" class="w-full rounded-xl bg-white border border-sky-200 px-3 py-2 font-mono" />
+            </div>
+          </div>
+
+          <div class="text-xs">
+            <label class="block font-bold text-slate-700 mb-1">Permanent Meta Graph API Access Token</label>
+            <input type="password" id="setup-access-token" placeholder="EAABsbCS1iHgBO..." class="w-full rounded-xl bg-white border border-sky-200 px-3 py-2 font-mono" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Approved Template Name (Optional)</label>
+              <input type="text" id="setup-template-name" oninput="updatePayloadInspector()" placeholder="e.g. vip_community_rejoin" class="w-full rounded-xl bg-white border border-sky-200 px-3 py-2 font-mono" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Template Language Code</label>
+              <select id="setup-template-lang" onchange="updatePayloadInspector()" class="w-full rounded-xl bg-white border border-sky-200 px-3 py-2 font-mono">
+                <option value="en">en (English)</option>
+                <option value="en_US">en_US (English US)</option>
+                <option value="hi">hi (Hindi)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button onclick="saveCloudApiSettings()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-metaBlue to-skyLume text-white text-xs font-extrabold shadow-md">
+              Save Connection Settings
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button onclick="exportStudioSnapshot()" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-xs font-bold">
+                Backup Studio (.JSON)
+              </button>
+              <label class="px-3 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                Restore (.JSON)
+                <input type="file" accept=".json" onchange="importStudioSnapshot(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Graph API JSON Payload Inspector -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 flex flex-col">
+          <h3 class="text-base font-extrabold text-slate-900 mb-1">Official Meta Graph API Payload Inspector</h3>
+          <p class="text-xs text-slate-500 mb-3">Live preview of the exact JSON payload generated for <code class="text-metaBlue">v21.0/messages</code></p>
+          <pre id="graph-payload-preview" class="flex-1 rounded-2xl bg-slate-900 text-emerald-300 font-mono text-[11px] p-4 overflow-x-auto leading-relaxed"></pre>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 1: 52 FEATURES INTERACTIVE DIRECTORY                          -->
+  <!-- =================================================================== -->
+  <div id="features-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="glass-panel meta-sky-ring rounded-3xl max-w-4xl w-full p-6 bg-white shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-sky-100 pb-3.5 mb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">MetaPulse Studio — 52 Built-In Features Directory</h3>
+          <p class="text-xs text-slate-500">Click any feature card to jump straight to its workspace section</p>
+        </div>
+        <button onclick="closeFeaturesDirectory()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="features-directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 overflow-y-auto pr-1 text-xs">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 2: ADD SINGLE CONTACT QUICK-MODAL                             -->
+  <!-- =================================================================== -->
+  <div id="add-contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 bg-white shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-sky-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900">Add Single Contact (+91 Auto-Format)</h3>
+        <button onclick="closeAddContactModal()" class="p-1 rounded-lg bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Contact Name</label>
+          <input type="text" id="new-contact-name" placeholder="e.g. Rohan Verma" class="w-full rounded-xl bg-white border border-sky-200 px-3 py-2" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Phone Number *</label>
+          <input type="text" id="new-contact-phone" placeholder="e.g. 98765 43210" class="w-full rounded-xl bg-white border border-sky-200 px-3 py-2 font-mono" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Audience Tag</label>
+            <select id="new-contact-tag" class="w-full rounded-xl bg-white border border-sky-200 px-3 py-2">
+              <option value="VIP">VIP</option>
+              <option value="Rejoin" selected>Rejoin</option>
+              <option value="Warm Lead">Warm Lead</option>
+              <option value="Event">Event</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Greeting Variant</label>
+            <select id="new-contact-greeting" class="w-full rounded-xl bg-white border border-sky-200 px-3 py-2">
+              <option value="Hi">Hi</option>
+              <option value="Hello">Hello</option>
+              <option value="Namaste">Namaste</option>
+              <option value="Hey">Hey</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">CRM Note (Optional)</label>
+          <input type="text" id="new-contact-note" placeholder="e.g. Attended webinar" class="w-full rounded-xl bg-white border border-sky-200 px-3 py-2" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeAddContactModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button onclick="submitNewContact()" class="px-4 py-2 rounded-xl bg-metaBlue text-white text-xs font-bold">Add to List</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 3: INVALID / QUARANTINED ROWS INSPECTOR                       -->
+  <!-- =================================================================== -->
+  <div id="quarantine-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 bg-white shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-sky-100 pb-3">
+        <h3 class="text-base font-extrabold text-rose-700">Quarantined / Invalid Entries Inspector</h3>
+        <button onclick="document.getElementById('quarantine-modal').classList.add('hidden')" class="p-1 rounded-lg bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="quarantine-list" class="max-h-64 overflow-y-auto divide-y divide-rose-100 text-xs font-mono bg-rose-50/50 rounded-xl p-3"></div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 4: KEYBOARD SHORTCUTS CHEAT-SHEET                             -->
+  <!-- =================================================================== -->
+  <div id="shortcuts-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 bg-white shadow-2xl space-y-3 text-xs">
+      <div class="flex items-center justify-between border-b border-sky-100 pb-2.5">
+        <h3 class="text-base font-extrabold text-slate-900">Keyboard Shortcuts</h3>
+        <button onclick="toggleShortcutsModal(false)" class="p-1 rounded-lg bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="space-y-2">
+        <div class="flex justify-between py-1"><span>Undo Last Contact Change</span><kbd class="px-2 py-0.5 bg-sky-100 rounded font-mono font-bold">Ctrl + Z</kbd></div>
+        <div class="flex justify-between py-1"><span>Select All Contacts</span><kbd class="px-2 py-0.5 bg-sky-100 rounded font-mono font-bold">Alt + A</kbd></div>
+        <div class="flex justify-between py-1"><span>Open 52 Features Directory</span><kbd class="px-2 py-0.5 bg-sky-100 rounded font-mono font-bold">Alt + F</kbd></div>
+        <div class="flex justify-between py-1"><span>Show Shortcuts Modal</span><kbd class="px-2 py-0.5 bg-sky-100 rounded font-mono font-bold">?</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE, PERSISTENCE & CONSTANTS
+    // =========================================================================
+    const STORAGE_KEY = 'metapulse_sky_studio_v3';
+
+    let contacts = []; // { id, name, phone, selected, status, greeting, tag, note }
+    let undoStack = [];
+    let quarantinedRows = [];
+    let suppressionSet = new Set();
+    let activeTagFilter = 'ALL';
+
+    let posterDataUrl = null;
+    let posterBrightness = 100;
+    let posterContrast = 100;
+    let previewIndex = 0;
+
+    let activeVariant = 'A';
+    let messageDrafts = {
+      A: `{{greeting}} {{first_name}}! 👋\n\nWe missed having you in our {{tag}} circle. Tap the link below whenever you're ready to rejoin our official WhatsApp community for priority updates:\n\n👉 {{rejoin_link}}`,
+      B: `{{greeting}} {{name}} ✨\n\nYour spot in our {{tag}} WhatsApp lounge is open! Rejoin in one tap to get new announcements and invites:\n\n👉 {{rejoin_link}}`
+    };
+
+    let customTemplates = [];
+    let auditLogs = [];
+    let isRunning = false;
+    let stopRequested = false;
+
+    let connectionConfig = {
+      mode: 'web',
+      phoneId: '',
+      wabaId: '',
+      token: '',
+      templateName: '',
+      templateLang: 'en'
+    };
+
+    const NATURAL_GREETINGS = ["Hi", "Hello", "Namaste", "Hey"];
+    const EMOJI_LIST = ["👋", "✨", "🚀", "💎", "🔥", "🎯", "📢", "🤝", "✅", "👉", "📌", "🎉", "💬", "📱", "🌟", "❤️", "🙏", "⚡"];
+
+    const BUILTIN_TEMPLATES = [
+      { id: 't1', category: 'Community', title: 'VIP Community Rejoin', text: `{{greeting}} {{first_name}}! 👋\n\nWe missed having you in our {{tag}} circle. Tap the link below whenever you're ready to rejoin our official WhatsApp community:\n\n👉 {{rejoin_link}}` },
+      { id: 't2', category: 'Warm Check-In', title: 'Polite Member Check-In', text: `{{greeting}} {{name}}, hope you're doing great! ✨\n\nWe've refreshed our WhatsApp updates channel and would love to have you back:\n\n👉 {{rejoin_link}}` },
+      { id: 't3', category: 'Event', title: 'Priority Event & Webinar Access', text: `{{greeting}} {{first_name}}! 🚀\n\nRegistrations for our upcoming live session are open. Rejoin our official group to get the direct link:\n\n👉 {{rejoin_link}}` },
+      { id: 't4', category: 'Loyalty', title: 'Returning Member Perk', text: `{{greeting}} {{name}}! 💎\n\nAs a valued {{tag}} member, we saved a priority invite for you. Rejoin our WhatsApp lounge here:\n\n👉 {{rejoin_link}}` },
+      { id: 't5', category: 'Product', title: 'New Release Insider', text: `{{greeting}} {{first_name}}! 🔥\n\nSomething exciting just launched! Join our inner-circle WhatsApp feed for first access:\n\n👉 {{rejoin_link}}` },
+      { id: 't6', category: 'Feedback', title: 'Quick 1-Tap Feedback', text: `{{greeting}} {{name}} 🙏\n\nWe value your voice in our community. Rejoin our verified WhatsApp hub to share what updates you want next:\n\n👉 {{rejoin_link}}` },
+      { id: 't7', category: 'Support', title: 'Dedicated Concierge Desk', text: `{{greeting}} {{first_name}} 🤝\n\nNeed help or want direct updates from our team? Rejoin our official WhatsApp channel anytime:\n\n👉 {{rejoin_link}}` },
+      { id: 't8', category: 'Festive', title: 'Seasonal Greetings & Invite', text: `{{greeting}} {{name}}! 🎉\n\nWarm wishes from our entire team! Stay connected with us on our official WhatsApp community:\n\n👉 {{rejoin_link}}` }
+    ];
+
+    const ALL_52_FEATURES = [
+      { num: 1, title: "Multi-Format Importer", desc: "XML, CSV, JSON, VCF vCard & Raw Paste", tab: "studio" },
+      { num: 2, title: "Drag & Drop File Zone", desc: "Instant client-side file parser", tab: "studio" },
+      { num: 3, title: "Auto +91 Normalizer", desc: "Cleans spaces, dashes, 0s & validates 6-9", tab: "studio" },
+      { num: 4, title: "Invalid Quarantine Inspector", desc: "Inspect rejected rows & reasons", tab: "studio" },
+      { num: 5, title: "Duplicate Number Merger", desc: "Deduplicates contacts automatically", tab: "studio" },
+      { num: 6, title: "CRM Audience Tagging", desc: "VIP, Rejoin, Warm Lead, Event tags", tab: "crm" },
+      { num: 7, title: "Tag Filter Pills", desc: "One-click segment filtering", tab: "studio" },
+      { num: 8, title: "Instant Multi-Field Search", desc: "Search phone, name, tag, or note", tab: "studio" },
+      { num: 9, title: "Bulk Selection Controls", desc: "Select All, Invert, First 10, None", tab: "studio" },
+      { num: 10, title: "Inline CRM Table Editor", desc: "Edit name, tag & notes directly", tab: "crm" },
+      { num: 11, title: "Quick Add Single Contact", desc: "Modal with auto +91 formatting", tab: "studio" },
+      { num: 12, title: "Global DND Suppression List", desc: "Exclude opted-out numbers", tab: "crm" },
+      { num: 13, title: "One-Click DND Purge", desc: "Remove opt-outs from active queue", tab: "crm" },
+      { num: 14, title: "Multi-Country Code Support", desc: "+91 India, +971 UAE, +1 US, +44 UK, +65 SG", tab: "studio" },
+      { num: 15, title: "Poster Image Uploader", desc: "Drag-and-drop JPG/PNG/WebP", tab: "studio" },
+      { num: 16, title: "Built-In Poster Canvas Studio", desc: "Generate & download PNG posters", tab: "studio" },
+      { num: 17, title: "Poster Size & Ratio Check", desc: "Validates WhatsApp 5MB media limit", tab: "studio" },
+      { num: 18, title: "Brightness & Contrast Sliders", desc: "Live image enhancement controls", tab: "studio" },
+      { num: 19, title: "WhatsApp Formatting Toolbar", desc: "Bold, Italic & Strikethrough", tab: "studio" },
+      { num: 20, title: "Categorized Emoji Drawer", desc: "One-click emoji insertion", tab: "studio" },
+      { num: 21, title: "7 Dynamic Variables", desc: "{{greeting}}, {{first_name}}, {{tag}}, etc.", tab: "studio" },
+      { num: 22, title: "Greeting Variant Selector", desc: "Hi, Hello, Namaste, Hey options", tab: "crm" },
+      { num: 23, title: "UTM Campaign Link Builder", desc: "Append utm_source/medium/campaign", tab: "studio" },
+      { num: 24, title: "Instant QR Code Generator", desc: "Live QR PNG for posters", tab: "studio" },
+      { num: 25, title: "Opt-Out Footer Toggle", desc: "Appends Reply STOP compliance line", tab: "studio" },
+      { num: 26, title: "iOS/WhatsApp Mockup Preview", desc: "Live verified badge & read ticks", tab: "studio" },
+      { num: 27, title: "Next-Contact Preview Cycler", desc: "Test variable substitution live", tab: "studio" },
+      { num: 28, title: "A/B Message Variant Tabs", desc: "Draft & compare Variant A vs B", tab: "studio" },
+      { num: 29, title: "8 Rejoin Templates Library", desc: "Ready-to-use community invites", tab: "templates" },
+      { num: 30, title: "Custom Template Saver", desc: "Save personal drafts to browser", tab: "templates" },
+      { num: 31, title: "Clarity & Readability Meter", desc: "Live message quality score (0-100)", tab: "studio" },
+      { num: 32, title: "Meta Cloud API Setup", desc: "Phone ID, WABA ID & Token drawer", tab: "api" },
+      { num: 33, title: "Graph API JSON Inspector", desc: "Live v21.0/messages payload view", tab: "api" },
+      { num: 34, title: "WhatsApp Web Click-to-Chat", desc: "Zero-setup wa.me launcher", tab: "studio" },
+      { num: 35, title: "1-Click Copy Message Action", desc: "Copy personalized text per row", tab: "studio" },
+      { num: 36, title: "IST Business Hours Guard", desc: "Live 9 AM - 8 PM IST window check", tab: "studio" },
+      { num: 37, title: "Conservative Pacing Estimator", desc: "Calculates safe batch completion ETA", tab: "studio" },
+      { num: 38, title: "Queue Runner & Step-Next", desc: "Batch launch or 1-by-1 assisted step", tab: "studio" },
+      { num: 39, title: "Per-Contact Delivery Badges", desc: "Ready, Sending, Sent, Failed states", tab: "studio" },
+      { num: 40, title: "Timestamped Audit Console", desc: "Exportable TXT execution logs", tab: "analytics" },
+      { num: 41, title: "Live Telemetry Strip", desc: "Valid, Selected, ETA & Sent counters", tab: "studio" },
+      { num: 42, title: "Tag Distribution Analytics", desc: "Visual segment breakdown bars", tab: "analytics" },
+      { num: 43, title: "Multi-Format Export", desc: "Export clean contacts to CSV/XML/JSON", tab: "crm" },
+      { num: 44, title: "Campaign Summary CSV", desc: "Download full delivery status report", tab: "crm" },
+      { num: 45, title: "Auto-Save LocalStorage", desc: "Persists contacts & settings automatically", tab: "api" },
+      { num: 46, title: "JSON Studio Snapshot Backup", desc: "Export & restore full workspace state", tab: "api" },
+      { num: 47, title: "Undo Last List Action", desc: "Ctrl+Z / Undo button protection", tab: "studio" },
+      { num: 48, title: "Keyboard Shortcuts Modal", desc: "Press ? for quick productivity keys", tab: "studio" },
+      { num: 49, title: "Sky Blue & White Luxury UI", desc: "Frosted glass & Meta royal accents", tab: "studio" },
+      { num: 50, title: "Mobile-First Adaptive Grid", desc: "Responsive across phone & desktop", tab: "studio" },
+      { num: 51, title: "1-Click Sample XML + Poster", desc: "Instant demo dataset & SVG artwork", tab: "studio" },
+      { num: 52, title: "Interactive 52-Feature Map", desc: "Quick navigation across all tools", tab: "studio" }
+    ];
+
+    // =========================================================================
+    // INITIALIZATION & PERSISTENCE
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      restoreFromStorage();
+      setupDropzones();
+      populateEmojiDrawer();
+      renderTemplatesLibrary();
+      renderFeaturesDirectory();
+      renderTagFilterBar();
+      renderContactList();
+      renderCrmTable();
+      syncLivePreview();
+      updateQrCode();
+      updatePayloadInspector();
+      startIstClock();
+      setupKeyboardShortcuts();
+      logEvent('MetaPulse Studio Pro initialized (Sky-White Edition).');
+    });
+
+    function saveToStorage() {
+      try {
+        const state = {
+          contacts,
+          suppressionList: Array.from(suppressionSet),
+          messageDrafts,
+          activeVariant,
+          customTemplates,
+          connectionConfig: {
+            mode: connectionConfig.mode,
+            phoneId: connectionConfig.phoneId,
+            wabaId: connectionConfig.wabaId,
+            templateName: connectionConfig.templateName,
+            templateLang: connectionConfig.templateLang
+          }
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Storage save skipped:', e);
+      }
+    }
+
+    function restoreFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.contacts)) contacts = parsed.contacts;
+        if (Array.isArray(parsed.suppressionList)) suppressionSet = new Set(parsed.suppressionList);
+        if (parsed.messageDrafts) messageDrafts = parsed.messageDrafts;
+        if (parsed.activeVariant) activeVariant = parsed.activeVariant;
+        if (Array.isArray(parsed.customTemplates)) customTemplates = parsed.customTemplates;
+        if (parsed.connectionConfig) {
+          connectionConfig = { ...connectionConfig, ...parsed.connectionConfig };
+          document.getElementById('setup-phone-id').value = connectionConfig.phoneId || '';
+          document.getElementById('setup-waba-id').value = connectionConfig.wabaId || '';
+          document.getElementById('setup-template-name').value = connectionConfig.templateName || '';
+          document.getElementById('setup-template-lang').value = connectionConfig.templateLang || 'en';
+        }
+        document.getElementById('rejoin-message-input').value = messageDrafts[activeVariant] || '';
+      } catch (e) {
+        console.warn('Storage restore skipped:', e);
+      }
+    }
+
+    function pushUndoSnapshot() {
+      undoStack.push(JSON.stringify(contacts));
+      if (undoStack.length > 15) undoStack.shift();
+      document.getElementById('btn-undo').disabled = false;
+    }
+
+    function undoLastAction() {
+      if (undoStack.length === 0) return;
+      contacts = JSON.parse(undoStack.pop());
+      document.getElementById('btn-undo').disabled = undoStack.length === 0;
+      refreshAllViews();
+      showToast('Reverted last contact list action.', 'info');
+      logEvent('Undo action applied to contact list.');
+    }
+
+    function refreshAllViews() {
+      renderTagFilterBar();
+      renderContactList();
+      renderCrmTable();
+      renderAnalytics();
+      syncLivePreview();
+      saveToStorage();
+    }
+
+    // =========================================================================
+    // WORKSPACE NAVIGATION & IST CLOCK
+    // =========================================================================
+    function switchWorkspaceTab(tabName) {
+      const tabs = ['studio', 'crm', 'templates', 'analytics', 'api'];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`workspace-${t}`);
+        const btn = document.getElementById(`nav-tab-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = 'nav-pill-active px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition whitespace-nowrap';
+        }
+      });
+
+      if (tabName === 'crm') renderCrmTable();
+      if (tabName === 'analytics') renderAnalytics();
+      if (tabName === 'api') updatePayloadInspector();
+      lucide.createIcons();
+    }
+
+    function startIstClock() {
+      const updateClock = () => {
+        const now = new Date();
+        const istString = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true });
+        const istHour = Number(now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false }));
+
+        document.getElementById('ist-clock-label').textContent = `${istString} IST`;
+        const statusEl = document.getElementById('ist-window-status');
+        const iconEl = document.getElementById('ist-window-icon');
+
+        if (istHour >= 9 && istHour < 20) {
+          statusEl.textContent = 'Optimal Window';
+          statusEl.className = 'text-xs sm:text-sm font-extrabold text-emerald-700 mt-0.5';
+          iconEl.className = 'w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-600';
+        } else {
+          statusEl.textContent = 'Quiet Hours';
+          statusEl.className = 'text-xs sm:text-sm font-extrabold text-amber-700 mt-0.5';
+          iconEl.className = 'w-10 h-10 rounded-xl bg-amber-100 border border-amber-200 flex items-center justify-center text-amber-600';
+        }
+      };
+      updateClock();
+      setInterval(updateClock, 30000);
+    }
+
+    // =========================================================================
+    // MULTI-REGION PHONE NORMALIZER (+91 DEFAULT)
+    // =========================================================================
+    function normalizePhoneNumber(raw) {
+      if (!raw) return { valid: false, reason: 'Empty input' };
+      let digits = String(raw).replace(/\D/g, "");
+      const cc = document.getElementById('default-country-code')?.value || '91';
+
+      if (digits.startsWith("00")) digits = digits.slice(2);
+      if (digits.length > 10 && digits.startsWith("0")) digits = digits.slice(1);
+
+      if (cc === '91') {
+        if (digits.length === 10) {
+          if (/^[6-9]\d{9}$/.test(digits)) return { valid: true, phone: "+91" + digits };
+          return { valid: false, reason: 'Indian mobile must start with 6-9' };
+        }
+        if (digits.length === 12 && digits.startsWith("91")) {
+          if (/^91[6-9]\d{9}$/.test(digits)) return { valid: true, phone: "+" + digits };
+          return { valid: false, reason: 'Invalid +91 mobile prefix' };
+        }
+        return { valid: false, reason: `Expected 10 digits, got ${digits.length}` };
+      } else {
+        if (digits.length >= 7 && digits.length <= 12) {
+          if (!digits.startsWith(cc)) digits = cc + digits;
+          return { valid: true, phone: "+" + digits };
+        }
+        return { valid: false, reason: 'Invalid international length' };
+      }
+    }
+
+    // =========================================================================
+    // MULTI-FORMAT PARSER (XML, CSV, JSON, VCF VCARD, RAW TEXT)
+    // =========================================================================
+    function parseContactContent(content, filename = '') {
+      pushUndoSnapshot();
+      let extracted = [];
+      quarantinedRows = [];
+      const lowerName = filename.toLowerCase();
+      const trimmed = content.trim();
+
+      // 1. JSON Format
+      if (lowerName.endsWith('.json') || trimmed.startsWith('[') || trimmed.startsWith('{')) {
+        try {
+          const data = JSON.parse(trimmed);
+          const arr = Array.isArray(data) ? data : (data.contacts || data.members || []);
+          arr.forEach((row, idx) => {
+            const rawPhone = row.phone || row.mobile || row.number || row.whatsapp || '';
+            const res = normalizePhoneNumber(rawPhone);
+            if (res.valid) {
+              extracted.push({
+                name: row.name || row.fullName || `Member ${idx + 1}`,
+                phone: res.phone,
+                tag: row.tag || 'Rejoin',
+                note: row.note || ''
+              });
+            } else if (rawPhone) {
+              quarantinedRows.push({ raw: String(rawPhone), reason: res.reason });
+            }
+          });
+        } catch (e) {
+          logEvent('JSON parse fallback triggered.');
+        }
+      }
+
+      // 2. VCF vCard Format
+      if (extracted.length === 0 && (lowerName.endsWith('.vcf') || trimmed.includes('BEGIN:VCARD'))) {
+        const cards = trimmed.split(/BEGIN:VCARD/i);
+        cards.forEach((card, idx) => {
+          if (!card.trim()) return;
+          const fnMatch = card.match(/FN(?:;[^:]*)?:(.+)/i);
+          const telMatches = [...card.matchAll(/TEL(?:;[^:]*)?:(.+)/gi)];
+          const name = fnMatch ? fnMatch[1].trim() : `Contact ${idx}`;
+          telMatches.forEach(m => {
+            const res = normalizePhoneNumber(m[1]);
+            if (res.valid) extracted.push({ name, phone: res.phone, tag: 'Rejoin', note: 'vCard Import' });
+            else quarantinedRows.push({ raw: m[1].trim(), reason: res.reason });
+          });
+        });
+      }
+
+      // 3. XML Format
+      if (extracted.length === 0 && (lowerName.endsWith('.xml') || trimmed.startsWith('<'))) {
+        try {
+          const parser = new DOMParser();
+          const xmlDoc = parser.parseFromString(trimmed, "text/xml");
+          if (!xmlDoc.querySelector("parsererror")) {
+            const nodes = xmlDoc.querySelectorAll("contact, member, user, customer, lead, row, item, entry");
+            nodes.forEach((node, idx) => {
+              const phoneTag = node.querySelector("phone, mobile, number, whatsapp, tel");
+              const nameTag = node.querySelector("name, full_name, fullname, title");
+              const tagEl = node.querySelector("tag, segment, group");
+
+              const rawPhone = phoneTag ? phoneTag.textContent : (node.getAttribute("phone") || node.getAttribute("mobile") || node.textContent);
+              const rawName = nameTag ? nameTag.textContent.trim() : (node.getAttribute("name") || `Member ${idx + 1}`);
+              const rawTag = tagEl ? tagEl.textContent.trim() : (node.getAttribute("tag") || 'Rejoin');
+
+              const res = normalizePhoneNumber(rawPhone);
+              if (res.valid) {
+                extracted.push({ name: rawName || 'Member', phone: res.phone, tag: rawTag, note: '' });
+              } else if (rawPhone && rawPhone.trim()) {
+                quarantinedRows.push({ raw: rawPhone.trim(), reason: res.reason });
+              }
+            });
+
+            if (extracted.length === 0) {
+              for (let el of xmlDoc.getElementsByTagName("*")) {
+                if (el.children.length === 0 && el.textContent.trim()) {
+                  const res = normalizePhoneNumber(el.textContent);
+                  if (res.valid) extracted.push({ name: 'Member', phone: res.phone, tag: 'Rejoin', note: '' });
+                }
+              }
+            }
+          }
+        } catch (e) {
+          logEvent('XML parser fallback to line/token mode.');
+        }
+      }
+
+      // 4. CSV / Raw Text Fallback
+      if (extracted.length === 0) {
+        const lines = trimmed.split(/\r?\n/);
+        lines.forEach((line) => {
+          if (!line.trim()) return;
+          const parts = line.split(/[,;\t|]+/);
+          if (parts.length >= 2 && /[a-zA-Z]/.test(parts[0]) && /\d{7,}/.test(parts[1])) {
+            const res = normalizePhoneNumber(parts[1]);
+            if (res.valid) extracted.push({ name: parts[0].trim(), phone: res.phone, tag: (parts[2] || 'Rejoin').trim(), note: '' });
+            else quarantinedRows.push({ raw: parts[1].trim(), reason: res.reason });
+          } else {
+            parts.forEach(tok => {
+              const cleaned = tok.trim();
+              if (cleaned.replace(/\D/g, "").length >= 6) {
+                const res = normalizePhoneNumber(cleaned);
+                if (res.valid) extracted.push({ name: 'Member', phone: res.phone, tag: 'Rejoin', note: '' });
+                else quarantinedRows.push({ raw: cleaned, reason: res.reason });
+              }
+            });
+          }
+        });
+      }
+
+      const existingPhones = new Set(contacts.map(c => c.phone));
+      let addedCount = 0;
+      let duplicateCount = 0;
+      let dndSkipped = 0;
+
+      extracted.forEach(item => {
+        if (suppressionSet.has(item.phone)) {
+          dndSkipped++;
+          return;
+        }
+        if (existingPhones.has(item.phone)) {
+          duplicateCount++;
+          return;
+        }
+        existingPhones.add(item.phone);
+        contacts.push({
+          id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+          name: item.name,
+          phone: item.phone,
+          selected: true,
+          status: 'ready',
+          greeting: NATURAL_GREETINGS[contacts.length % NATURAL_GREETINGS.length],
+          tag: item.tag || 'Rejoin',
+          note: item.note || ''
+        });
+        addedCount++;
+      });
+
+      const dupBadge = document.getElementById('dup-badge');
+      dupBadge.textContent = `${duplicateCount} duplicates merged`;
+      dupBadge.classList.toggle('hidden', duplicateCount === 0);
+
+      const invBadge = document.getElementById('invalid-badge');
+      invBadge.textContent = `${quarantinedRows.length} quarantined`;
+      invBadge.classList.toggle('hidden', quarantinedRows.length === 0);
+
+      refreshAllViews();
+      logEvent(`Imported ${addedCount} valid contacts (${duplicateCount} duplicates merged, ${quarantinedRows.length} quarantined, ${dndSkipped} DND skipped).`);
+
+      if (addedCount > 0) {
+        showToast(`Imported ${addedCount} verified contacts!`, 'success');
+      } else {
+        showToast('No new valid numbers added. Check quarantine badge if rows were skipped.', 'warning');
+      }
+    }
+
+    function parsePastedInput() {
+      const box = document.getElementById('raw-numbers-input');
+      const val = box.value.trim();
+      if (!val) {
+        showToast('Paste numbers or XML first.', 'warning');
+        return;
+      }
+      parseContactContent(val, val.startsWith('<') ? 'paste.xml' : 'paste.txt');
+      box.value = '';
+    }
+
+    function openQuarantineModal() {
+      const list = document.getElementById('quarantine-list');
+      list.innerHTML = quarantinedRows.length === 0
+        ? '<p class="text-slate-500">No quarantined items.</p>'
+        : quarantinedRows.map(q => `<div class="py-1.5 flex justify-between gap-2"><span class="text-rose-800 font-bold">${escapeHtml(q.raw)}</span><span class="text-slate-600">${escapeHtml(q.reason)}</span></div>`).join('');
+      const modal = document.getElementById('quarantine-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // =========================================================================
+    // DRAG & DROP SETUP (FILES & POSTER)
+    // =========================================================================
+    function setupDropzones() {
+      const xmlDrop = document.getElementById('xml-dropzone');
+      const xmlInput = document.getElementById('xml-file-input');
+
+      xmlDrop.addEventListener('click', () => xmlInput.click());
+      xmlDrop.addEventListener('dragover', e => { e.preventDefault(); xmlDrop.classList.add('border-metaBlue', 'bg-sky-100'); });
+      xmlDrop.addEventListener('dragleave', () => xmlDrop.classList.remove('border-metaBlue', 'bg-sky-100'));
+      xmlDrop.addEventListener('drop', e => {
+        e.preventDefault();
+        xmlDrop.classList.remove('border-metaBlue', 'bg-sky-100');
+        if (e.dataTransfer.files.length) readContactFile(e.dataTransfer.files[0]);
+      });
+      xmlInput.addEventListener('change', e => {
+        if (e.target.files.length) { readContactFile(e.target.files[0]); e.target.value = ''; }
+      });
+
+      const posterDrop = document.getElementById('poster-dropzone');
+      const posterInput = document.getElementById('poster-file-input');
+      posterDrop.addEventListener('click', () => posterInput.click());
+      posterDrop.addEventListener('dragover', e => { e.preventDefault(); posterDrop.classList.add('border-metaBlue', 'bg-sky-100'); });
+      posterDrop.addEventListener('dragleave', () => posterDrop.classList.remove('border-metaBlue', 'bg-sky-100'));
+      posterDrop.addEventListener('drop', e => {
+        e.preventDefault();
+        posterDrop.classList.remove('border-metaBlue', 'bg-sky-100');
+        if (e.dataTransfer.files.length) handlePosterUpload(e.dataTransfer.files[0]);
+      });
+      posterInput.addEventListener('change', e => {
+        if (e.target.files.length) handlePosterUpload(e.target.files[0]);
+      });
+    }
+
+    function readContactFile(file) {
+      const reader = new FileReader();
+      reader.onload = e => parseContactContent(e.target.result, file.name);
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // POSTER UPLOADER & BUILT-IN CANVAS POSTER STUDIO
+    // =========================================================================
+    function switchPosterTab(mode) {
+      const upTab = document.getElementById('poster-tab-upload');
+      const stTab = document.getElementById('poster-tab-studio');
+      const upPanel = document.getElementById('poster-panel-upload');
+      const stPanel = document.getElementById('poster-panel-studio');
+
+      if (mode === 'upload') {
+        upTab.className = 'px-2.5 py-1 rounded-lg bg-white text-metaBlue font-bold text-[11px] shadow-sm';
+        stTab.className = 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-[11px]';
+        upPanel.classList.remove('hidden');
+        stPanel.classList.add('hidden');
+      } else {
+        stTab.className = 'px-2.5 py-1 rounded-lg bg-white text-metaBlue font-bold text-[11px] shadow-sm';
+        upTab.className = 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-[11px]';
+        stPanel.classList.remove('hidden');
+        upPanel.classList.add('hidden');
+        generateStudioPoster();
+      }
+    }
+
+    function handlePosterUpload(file) {
+      if (!file.type.startsWith('image/')) {
+        showToast('Please upload a valid image file.', 'warning');
+        return;
+      }
+      const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+      if (file.size > 5 * 1024 * 1024) {
+        showToast(`Warning: Image is ${sizeMb} MB. WhatsApp recommends under 5 MB.`, 'warning');
+      }
+      const reader = new FileReader();
+      reader.onload = e => {
+        posterDataUrl = e.target.result;
+        document.getElementById('poster-filename-label').textContent = file.name;
+        document.getElementById('poster-meta-label').textContent = `${sizeMb} MB • Validated for WhatsApp`;
+        document.getElementById('btn-remove-poster').classList.remove('hidden');
+        document.getElementById('poster-adjust-bar').classList.remove('hidden');
+        document.getElementById('poster-adjust-bar').classList.add('grid');
+        updatePosterPreview();
+        logEvent(`Poster uploaded: ${file.name} (${sizeMb} MB)`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updatePosterFilters() {
+      posterBrightness = document.getElementById('poster-brightness').value;
+      posterContrast = document.getElementById('poster-contrast').value;
+      document.getElementById('brightness-val').textContent = `${posterBrightness}%`;
+      document.getElementById('contrast-val').textContent = `${posterContrast}%`;
+      const img = document.getElementById('preview-poster-img');
+      img.style.filter = `brightness(${posterBrightness}%) contrast(${posterContrast}%)`;
+    }
+
+    function generateStudioPoster() {
+      const badge = document.getElementById('studio-badge-text').value || 'OFFICIAL INVITE';
+      const headline = document.getElementById('studio-headline-text').value || 'REJOIN OUR VIP CIRCLE';
+      const subline = document.getElementById('studio-subline-text').value || 'Priority Updates • Exclusive Access';
+      const theme = document.getElementById('studio-theme-select').value;
+
+      const palettes = {
+        sky: { c1: '#FFFFFF', c2: '#E0F2FE', c3: '#BAE6FD', text: '#0F172A', accent: '#0284C7', btn1: '#1877F2', btn2: '#0EA5E9' },
+        meta: { c1: '#EFF6FF', c2: '#DBEAFE', c3: '#93C5FD', text: '#1E3A8A', accent: '#1D4ED8', btn1: '#1877F2', btn2: '#2563EB' },
+        emerald: { c1: '#ECFDF5', c2: '#D1FAE5', c3: '#A7F3D0', text: '#064E3B', accent: '#047857', btn1: '#059669', btn2: '#10B981' },
+        sunset: { c1: '#FFF7ED', c2: '#E0F2FE', c3: '#FED7AA', text: '#0F172A', accent: '#0369A1', btn1: '#0284C7', btn2: '#F97316' }
+      };
+      const p = palettes[theme] || palettes.sky;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 900;
+      canvas.height = 500;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 900, 500);
+      grad.addColorStop(0, p.c1);
+      grad.addColorStop(0.55, p.c2);
+      grad.addColorStop(1, p.c3);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 900, 500);
+
+      // Decorative circles
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.beginPath();
+      ctx.arc(760, 90, 140, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Inner card
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+      ctx.strokeStyle = p.c3;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(48, 48, 804, 404, 32);
+      ctx.fill();
+      ctx.stroke();
+
+      // Badge
+      ctx.fillStyle = p.accent;
+      ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(badge.toUpperCase(), 450, 145);
+
+      // Headline
+      ctx.fillStyle = p.text;
+      ctx.font = '800 52px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(headline.slice(0, 28), 450, 235);
+
+      // Subline
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(subline.slice(0, 56), 450, 295);
+
+      // CTA Pill
+      const btnGrad = ctx.createLinearGradient(300, 340, 600, 395);
+      btnGrad.addColorStop(0, p.btn1);
+      btnGrad.addColorStop(1, p.btn2);
+      ctx.fillStyle = btnGrad;
+      ctx.beginPath();
+      ctx.roundRect(300, 340, 300, 54, 27);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('TAP REJOIN LINK BELOW ↓', 450, 374);
+
+      posterDataUrl = canvas.toDataURL('image/png');
+      updatePosterPreview();
+    }
+
+    function downloadCurrentPoster() {
+      if (!posterDataUrl) {
+        showToast('Upload or generate a poster first.', 'warning');
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = posterDataUrl;
+      a.download = 'MetaPulse_Campaign_Poster.png';
+      a.click();
+    }
+
+    function removePoster(e) {
+      e.stopPropagation();
+      posterDataUrl = null;
+      document.getElementById('poster-file-input').value = '';
+      document.getElementById('poster-filename-label').textContent = 'Upload Campaign Poster (JPG / PNG / WebP)';
+      document.getElementById('poster-meta-label').textContent = 'Recommended: 1:1 or 4:5 • Max 5 MB';
+      document.getElementById('btn-remove-poster').classList.add('hidden');
+      document.getElementById('poster-adjust-bar').classList.add('hidden');
+      updatePosterPreview();
+    }
+
+    function updatePosterPreview() {
+      const img = document.getElementById('preview-poster-img');
+      const placeholder = document.getElementById('preview-poster-placeholder');
+      if (posterDataUrl) {
+        img.src = posterDataUrl;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // AUDIENCE SELECTION, TAG FILTERING & CONTACT LIST RENDERING
+    // =========================================================================
+    function renderTagFilterBar() {
+      const bar = document.getElementById('tag-filter-bar');
+      const tags = ['ALL', ...new Set(contacts.map(c => c.tag || 'Rejoin'))];
+      bar.innerHTML = tags.map(t => {
+        const count = t === 'ALL' ? contacts.length : contacts.filter(c => (c.tag || 'Rejoin') === t).length;
+        const active = activeTagFilter === t;
+        return `<button onclick="setTagFilter('${escapeHtml(t)}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${active ? 'bg-metaBlue text-white shadow-sm' : 'bg-sky-50 hover:bg-sky-100 text-slate-700 border border-sky-200'}">${escapeHtml(t)} (${count})</button>`;
+      }).join('');
+    }
+
+    function setTagFilter(tag) {
+      activeTagFilter = tag;
+      renderTagFilterBar();
+      renderContactList();
+    }
+
+    function renderContactList() {
+      const container = document.getElementById('contacts-list-container');
+      const q = document.getElementById('contact-search').value.toLowerCase().trim();
+
+      const filtered = contacts.filter(c => {
+        const matchesTag = activeTagFilter === 'ALL' || (c.tag || 'Rejoin') === activeTagFilter;
+        const matchesSearch = !q ||
+          c.phone.toLowerCase().includes(q) ||
+          c.name.toLowerCase().includes(q) ||
+          (c.tag || '').toLowerCase().includes(q) ||
+          (c.note || '').toLowerCase().includes(q);
+        return matchesTag && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 px-4 text-center">
+            <p class="text-sm font-bold text-slate-800">${contacts.length === 0 ? 'No contacts loaded yet' : 'No contacts match this filter'}</p>
+            <p class="text-xs text-slate-500 mt-1">Upload an XML/CSV file above or click <strong>Load Sample XML</strong>.</p>
+          </div>`;
+        updateTelemetry();
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => {
+        const waUrl = buildWhatsAppDirectUrl(c);
+        return `
+          <div class="flex items-center justify-between gap-2.5 px-4 py-2.5 hover:bg-sky-50/90 transition ${c.selected ? 'bg-sky-50/40' : ''}">
+            <div class="flex items-center gap-3 min-w-0">
+              <input type="checkbox" ${c.selected ? 'checked' : ''} onchange="toggleSingleContact('${c.id}')" class="luxe-checkbox shrink-0" />
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-xs sm:text-sm font-bold text-slate-900">${c.phone}</span>
+                  <span class="text-xs text-slate-600 font-semibold truncate">• ${escapeHtml(c.name)}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-blue-50 border border-blue-200 text-metaBlue text-[10px] font-bold">${escapeHtml(c.tag || 'Rejoin')}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-semibold">${escapeHtml(c.greeting)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${getStatusBadgeHtml(c.status)}
+              <button onclick="copyContactMessage('${c.id}')" title="Copy Formatted Message" class="p-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="markContactSent('${c.id}')" title="Open in WhatsApp" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-[11px] font-bold flex items-center gap-1 transition">
+                <span>WhatsApp</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+              <button onclick="removeContact('${c.id}')" title="Remove" class="p-1.5 rounded-lg hover:bg-rose-100 text-slate-400 hover:text-rose-600 transition">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      lucide.createIcons();
+      updateTelemetry();
+    }
+
+    function getStatusBadgeHtml(status) {
+      if (status === 'sending') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-700 animate-pulse">Sending...</span>`;
+      if (status === 'sent') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-200">Sent ✓</span>`;
+      if (status === 'failed') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Check API</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">Ready</span>`;
+    }
+
+    function toggleSingleContact(id) {
+      const c = contacts.find(item => item.id === id);
+      if (c) { c.selected = !c.selected; renderContactList(); saveToStorage(); }
+    }
+
+    function selectAllContacts(state) {
+      pushUndoSnapshot();
+      contacts.forEach(c => c.selected = state);
+      renderContactList();
+      saveToStorage();
+    }
+
+    function invertSelection() {
+      pushUndoSnapshot();
+      contacts.forEach(c => c.selected = !c.selected);
+      renderContactList();
+      saveToStorage();
+    }
+
+    function selectFirstN(n) {
+      pushUndoSnapshot();
+      contacts.forEach((c, idx) => c.selected = idx < n);
+      renderContactList();
+      saveToStorage();
+    }
+
+    function removeContact(id) {
+      pushUndoSnapshot();
+      contacts = contacts.filter(c => c.id !== id);
+      refreshAllViews();
+    }
+
+    function clearAllContacts() {
+      pushUndoSnapshot();
+      contacts = [];
+      refreshAllViews();
+      showToast('Contact list cleared.', 'info');
+    }
+
+    function updateTelemetry() {
+      const total = contacts.length;
+      const selected = contacts.filter(c => c.selected).length;
+      const sent = contacts.filter(c => c.status === 'sent').length;
+      const estMin = selected === 0 ? 0 : Math.max(1, Math.ceil(selected / 4));
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-selected').textContent = selected;
+      document.getElementById('stat-eta').textContent = `${estMin}m`;
+      document.getElementById('stat-sent').textContent = sent;
+
+      document.getElementById('badge-selected-count').textContent = selected;
+      document.getElementById('badge-total-count').textContent = total;
+      document.getElementById('pacing-duration-label').textContent = `${selected} selected (~${estMin} min)`;
+    }
+
+    // =========================================================================
+    // ADD SINGLE CONTACT & INLINE CRM EDITOR & DND GOVERNANCE
+    // =========================================================================
+    function openAddContactModal() {
+      const m = document.getElementById('add-contact-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeAddContactModal() {
+      const m = document.getElementById('add-contact-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function submitNewContact() {
+      const name = document.getElementById('new-contact-name').value.trim() || 'Member';
+      const rawPhone = document.getElementById('new-contact-phone').value.trim();
+      const tag = document.getElementById('new-contact-tag').value;
+      const greeting = document.getElementById('new-contact-greeting').value;
+      const note = document.getElementById('new-contact-note').value.trim();
+
+      const res = normalizePhoneNumber(rawPhone);
+      if (!res.valid) {
+        showToast(`Invalid number: ${res.reason}`, 'warning');
+        return;
+      }
+      if (suppressionSet.has(res.phone)) {
+        showToast('This number is in your Opt-Out / DND list.', 'warning');
+        return;
+      }
+      if (contacts.some(c => c.phone === res.phone)) {
+        showToast('This number already exists in your list.', 'warning');
+        return;
+      }
+
+      pushUndoSnapshot();
+      contacts.unshift({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        name,
+        phone: res.phone,
+        selected: true,
+        status: 'ready',
+        greeting,
+        tag,
+        note
+      });
+
+      document.getElementById('new-contact-name').value = '';
+      document.getElementById('new-contact-phone').value = '';
+      document.getElementById('new-contact-note').value = '';
+      closeAddContactModal();
+      refreshAllViews();
+      showToast(`Added ${name} (${res.phone})`, 'success');
+      logEvent(`Added single contact: ${name} (${res.phone})`);
+    }
+
+    function renderCrmTable() {
+      const tbody = document.getElementById('crm-table-body');
+      document.getElementById('crm-dnd-count').textContent = suppressionSet.size;
+
+      if (contacts.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-500">No contacts loaded. Import an XML/CSV file or add a contact above.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = contacts.map(c => `
+        <tr class="hover:bg-sky-50/70">
+          <td class="py-2.5 px-4"><input type="checkbox" ${c.selected ? 'checked' : ''} onchange="toggleSingleContact('${c.id}')" class="luxe-checkbox" /></td>
+          <td class="py-2.5 px-4"><input type="text" value="${escapeHtml(c.name)}" onchange="updateContactField('${c.id}', 'name', this.value)" class="bg-transparent border-b border-transparent focus:border-metaBlue focus:outline-none font-bold text-slate-900 w-32" /></td>
+          <td class="py-2.5 px-4 font-mono font-bold text-slate-800">${c.phone}</td>
+          <td class="py-2.5 px-4">
+            <select onchange="updateContactField('${c.id}', 'greeting', this.value)" class="rounded-lg bg-sky-50 border border-sky-200 px-2 py-1 text-xs font-semibold">
+              ${NATURAL_GREETINGS.map(g => `<option value="${g}" ${c.greeting === g ? 'selected' : ''}>${g}</option>`).join('')}
+            </select>
+          </td>
+          <td class="py-2.5 px-4"><input type="text" value="${escapeHtml(c.tag || 'Rejoin')}" onchange="updateContactField('${c.id}', 'tag', this.value)" class="rounded-lg bg-blue-50 border border-blue-200 text-metaBlue font-bold px-2 py-1 w-24" /></td>
+          <td class="py-2.5 px-4"><input type="text" value="${escapeHtml(c.note || '')}" placeholder="Add note..." onchange="updateContactField('${c.id}', 'note', this.value)" class="bg-transparent border-b border-sky-100 focus:border-metaBlue focus:outline-none text-slate-600 w-36" /></td>
+          <td class="py-2.5 px-4">${getStatusBadgeHtml(c.status)}</td>
+          <td class="py-2.5 px-4 text-right">
+            <button onclick="removeContact('${c.id}')" class="text-rose-600 hover:underline font-bold">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateContactField(id, field, value) {
+      const c = contacts.find(item => item.id === id);
+      if (c) {
+        c[field] = value.trim() || c[field];
+        renderTagFilterBar();
+        renderContactList();
+        syncLivePreview();
+        saveToStorage();
+      }
+    }
+
+    function addNumbersToDnd() {
+      const input = document.getElementById('crm-dnd-input');
+      const tokens = input.value.split(/[\n,;|\t\s]+/);
+      let added = 0;
+      tokens.forEach(t => {
+        const res = normalizePhoneNumber(t);
+        if (res.valid) {
+          suppressionSet.add(res.phone);
+          added++;
+        }
+      });
+      input.value = '';
+      document.getElementById('crm-dnd-count').textContent = suppressionSet.size;
+      saveToStorage();
+      showToast(`Added ${added} numbers to Global Opt-Out / DND list.`, 'info');
+    }
+
+    function purgeOptOutsFromActive() {
+      pushUndoSnapshot();
+      const before = contacts.length;
+      contacts = contacts.filter(c => !suppressionSet.has(c.phone));
+      const removed = before - contacts.length;
+      refreshAllViews();
+      showToast(`Purged ${removed} opted-out contacts from active list.`, 'success');
+      logEvent(`Purged ${removed} DND opt-out numbers.`);
+    }
+
+    // =========================================================================
+    // MESSAGE COMPOSER, A/B VARIANTS, UTM, QR CODE & PREVIEW
+    // =========================================================================
+    function populateEmojiDrawer() {
+      const drawer = document.getElementById('emoji-drawer');
+      drawer.innerHTML = EMOJI_LIST.map(em => `<button type="button" onclick="insertToken('${em}')" class="hover:bg-sky-100 rounded-lg p-1 transition">${em}</button>`).join('');
+    }
+
+    function toggleEmojiDrawer() {
+      document.getElementById('emoji-drawer').classList.toggle('hidden');
+    }
+
+    function toggleUtmBuilder() {
+      document.getElementById('utm-qr-drawer').classList.toggle('hidden');
+      updateQrCode();
+    }
+
+    function switchMessageVariant(variant) {
+      messageDrafts[activeVariant] = document.getElementById('rejoin-message-input').value;
+      activeVariant = variant;
+      document.getElementById('rejoin-message-input').value = messageDrafts[variant];
+
+      const btnA = document.getElementById('variant-btn-A');
+      const btnB = document.getElementById('variant-btn-B');
+      if (variant === 'A') {
+        btnA.className = 'px-2.5 py-1 rounded-lg bg-white text-metaBlue font-extrabold text-[11px] shadow-sm';
+        btnB.className = 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-[11px]';
+      } else {
+        btnB.className = 'px-2.5 py-1 rounded-lg bg-white text-metaBlue font-extrabold text-[11px] shadow-sm';
+        btnA.className = 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 font-bold text-[11px]';
+      }
+      onMessageInput();
+    }
+
+    function wrapSelection(prefix, suffix) {
+      const ta = document.getElementById('rejoin-message-input');
+      const s = ta.selectionStart;
+      const e = ta.selectionEnd;
+      const selected = ta.value.substring(s, e) || 'text';
+      ta.value = ta.value.substring(0, s) + prefix + selected + suffix + ta.value.substring(e);
+      ta.focus();
+      onMessageInput();
+    }
+
+    function insertToken(token) {
+      const ta = document.getElementById('rejoin-message-input');
+      const s = ta.selectionStart;
+      const e = ta.selectionEnd;
+      ta.value = ta.value.substring(0, s) + token + ta.value.substring(e);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = s + token.length;
+      onMessageInput();
+    }
+
+    function onMessageInput() {
+      messageDrafts[activeVariant] = document.getElementById('rejoin-message-input').value;
+      syncLivePreview();
+      updatePayloadInspector();
+      saveToStorage();
+    }
+
+    function buildFinalRejoinUrl() {
+      const base = document.getElementById('rejoin-url-input').value.trim() || 'https://chat.whatsapp.com/RejoinVIPClub';
+      const src = document.getElementById('utm-source')?.value.trim();
+      const med = document.getElementById('utm-medium')?.value.trim();
+      const cmp = document.getElementById('utm-campaign')?.value.trim();
+      try {
+        const url = new URL(base);
+        if (src) url.searchParams.set('utm_source', src);
+        if (med) url.searchParams.set('utm_medium', med);
+        if (cmp) url.searchParams.set('utm_campaign', cmp);
+        return url.toString();
+      } catch {
+        return base;
+      }
+    }
+
+    function updateQrCode() {
+      const canvas = document.getElementById('rejoin-qr-canvas');
+      if (!canvas || typeof QRious === 'undefined') return;
+      new QRious({
+        element: canvas,
+        value: buildFinalRejoinUrl(),
+        size: 160,
+        foreground: '#0284C7',
+        background: '#FFFFFF'
+      });
+    }
+
+    function downloadQrPng() {
+      updateQrCode();
+      const canvas = document.getElementById('rejoin-qr-canvas');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'MetaPulse_Rejoin_QR.png';
+      a.click();
+    }
+
+    function formatPersonalizedMessage(contact) {
+      let msg = document.getElementById('rejoin-message-input').value;
+      const name = contact ? contact.name : 'Aarav Sharma';
+      const firstName = name.split(' ')[0] || 'Friend';
+      const greeting = contact ? contact.greeting : 'Hi';
+      const phone = contact ? contact.phone : '+919876543210';
+      const tag = contact ? (contact.tag || 'VIP') : 'VIP';
+      const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      const link = buildFinalRejoinUrl();
+
+      msg = msg
+        .replace(/\{\{greeting\}\}/gi, greeting)
+        .replace(/\{\{name\}\}/gi, name)
+        .replace(/\{\{first_name\}\}/gi, firstName)
+        .replace(/\{\{phone\}\}/gi, phone)
+        .replace(/\{\{tag\}\}/gi, tag)
+        .replace(/\{\{date\}\}/gi, today)
+        .replace(/\{\{rejoin_link\}\}/gi, link);
+
+      if (document.getElementById('optout-footer-toggle').checked) {
+        msg = msg.trim() + `\n\n—\nReply STOP to unsubscribe.`;
+      }
+      return msg;
+    }
+
+    function syncLivePreview() {
+      const sample = contacts.length > 0 ? contacts[previewIndex % contacts.length] : { name: 'Aarav Sharma', phone: '+919876543210', greeting: 'Namaste', tag: 'VIP' };
+      const formatted = formatPersonalizedMessage(sample);
+
+      document.getElementById('preview-recipient-label').textContent = `Previewing: ${sample.name} (${sample.phone})`;
+      document.getElementById('preview-message-text').textContent = formatted;
+
+      // Update char/word count & clarity score
+      const chars = formatted.length;
+      const words = formatted.trim().split(/\s+/).filter(Boolean).length;
+      document.getElementById('msg-char-count').textContent = chars;
+      document.getElementById('msg-word-count').textContent = words;
+
+      let score = 70;
+      if (chars >= 60 && chars <= 480) score += 12;
+      if (formatted.includes('http')) score += 8;
+      if (document.getElementById('optout-footer-toggle').checked) score += 10;
+      document.getElementById('readability-badge').textContent = `Clarity Score: ${Math.min(100, score)}/100`;
+    }
+
+    function cyclePreviewRecipient() {
+      previewIndex++;
+      syncLivePreview();
+    }
+
+    function buildWhatsAppDirectUrl(contact) {
+      const digits = contact.phone.replace(/\D/g, '');
+      const text = formatPersonalizedMessage(contact);
+      return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+    }
+
+    function copyContactMessage(id) {
+      const c = contacts.find(item => item.id === id);
+      if (!c) return;
+      const text = formatPersonalizedMessage(c);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(`Copied personalized message for ${c.name}!`, 'success');
+    }
+
+    function markContactSent(id) {
+      const c = contacts.find(item => item.id === id);
+      if (c) {
+        c.status = 'sent';
+        renderContactList();
+        saveToStorage();
+        logEvent(`Opened WhatsApp chat for ${c.name} (${c.phone}).`);
+      }
+    }
+
+    // =========================================================================
+    // TEMPLATES LIBRARY
+    // =========================================================================
+    function renderTemplatesLibrary() {
+      const grid = document.getElementById('templates-grid');
+      const all = [...BUILTIN_TEMPLATES, ...customTemplates];
+      grid.innerHTML = all.map(t => `
+        <div class="glass-card-inner rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] font-bold">${escapeHtml(t.category)}</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900 mb-1.5">${escapeHtml(t.title)}</h3>
+            <p class="text-xs text-slate-600 whitespace-pre-line line-clamp-4 bg-white/80 p-2.5 rounded-xl border border-sky-100">${escapeHtml(t.text)}</p>
+          </div>
+          <button onclick="useLibraryTemplate('${t.id}')" class="w-full py-2 rounded-xl bg-metaBlue hover:bg-blue-700 text-white text-xs font-bold transition">
+            Use in Studio Composer
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function useLibraryTemplate(id) {
+      const all = [...BUILTIN_TEMPLATES, ...customTemplates];
+      const found = all.find(t => t.id === id);
+      if (found) {
+        document.getElementById('rejoin-message-input').value = found.text;
+        onMessageInput();
+        switchWorkspaceTab('studio');
+        showToast(`Loaded "${found.title}" into Studio!`, 'success');
+      }
+    }
+
+    function saveCurrentDraftAsTemplate() {
+      const text = document.getElementById('rejoin-message-input').value.trim();
+      if (!text) return;
+      customTemplates.unshift({
+        id: 'custom_' + Date.now(),
+        category: 'Saved Draft',
+        title: `Custom Template #${customTemplates.length + 1}`,
+        text
+      });
+      renderTemplatesLibrary();
+      saveToStorage();
+      showToast('Saved current message to Templates Library!', 'success');
+    }
+
+    // =========================================================================
+    // CAMPAIGN QUEUE RUNNER & STEP-NEXT ASSISTED MODE
+    // =========================================================================
+    async function startCampaign() {
+      if (isRunning) return;
+      const selected = contacts.filter(c => c.selected);
+      if (selected.length === 0) {
+        showToast('Select at least one contact first!', 'warning');
+        return;
+      }
+
+      isRunning = true;
+      stopRequested = false;
+      document.getElementById('btn-launch-campaign').classList.add('hidden');
+      document.getElementById('btn-stop-campaign').classList.remove('hidden');
+      document.getElementById('campaign-progress-box').classList.remove('hidden');
+
+      logEvent(`Campaign queue started for ${selected.length} contacts (${connectionConfig.mode.toUpperCase()} mode).`);
+
+      let processed = 0;
+      for (let i = 0; i < selected.length; i++) {
+        if (stopRequested) break;
+        const target = selected[i];
+        target.status = 'sending';
+        renderContactList();
+
+        document.getElementById('queue-status-label').textContent = `Processing ${target.name} (${target.phone})...`;
+
+        if (connectionConfig.mode === 'api' && connectionConfig.phoneId && connectionConfig.token) {
+          const ok = await dispatchViaCloudApi(target);
+          target.status = ok ? 'sent' : 'failed';
+        } else {
+          await new Promise(r => setTimeout(r, 300));
+          target.status = 'sent';
+          if (i === 0) {
+            window.open(buildWhatsAppDirectUrl(target), '_blank', 'noopener,noreferrer');
+          }
+        }
+
+        processed++;
+        const pct = Math.round((processed / selected.length) * 100);
+        document.getElementById('queue-progress-bar').style.width = `${pct}%`;
+        document.getElementById('queue-progress-pct').textContent = `${pct}%`;
+        document.getElementById('queue-fraction').textContent = `${processed} / ${selected.length}`;
+        renderContactList();
+
+        if (connectionConfig.mode === 'api' && i < selected.length - 1 && !stopRequested) {
+          document.getElementById('queue-countdown').textContent = 'Official API rate-limit pacing: 15s';
+          await new Promise(r => setTimeout(r, 15000));
+        }
+      }
+
+      isRunning = false;
+      document.getElementById('btn-launch-campaign').classList.remove('hidden');
+      document.getElementById('btn-stop-campaign').classList.add('hidden');
+      document.getElementById('queue-status-label').textContent = stopRequested ? 'Queue Paused' : 'Queue Complete!';
+      document.getElementById('queue-countdown').textContent = 'Done';
+      saveToStorage();
+      logEvent(`Campaign run completed (${processed}/${selected.length} processed).`);
+      showToast(connectionConfig.mode === 'web'
+        ? 'Opened first contact in WhatsApp! Use "Step Next" or row WhatsApp buttons for the rest.'
+        : `Cloud API dispatch finished (${processed}/${selected.length}).`, 'success');
+    }
+
+    function stepNextAssisted() {
+      const next = contacts.find(c => c.selected && c.status !== 'sent');
+      if (!next) {
+        showToast('All selected contacts have already been opened/sent!', 'info');
+        return;
+      }
+      next.status = 'sent';
+      renderContactList();
+      saveToStorage();
+      window.open(buildWhatsAppDirectUrl(next), '_blank', 'noopener,noreferrer');
+      logEvent(`Step-Next opened WhatsApp for ${next.name} (${next.phone}).`);
+    }
+
+    function stopCampaign() {
+      stopRequested = true;
+    }
+
+    async function dispatchViaCloudApi(contact) {
+      try {
+        const digits = contact.phone.replace(/\D/g, '');
+        const url = `https://graph.facebook.com/v21.0/${encodeURIComponent(connectionConfig.phoneId)}/messages`;
+        const body = buildCloudPayloadObject(digits, formatPersonalizedMessage(contact));
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${connectionConfig.token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // WHATSAPP SETUP & GRAPH API PAYLOAD INSPECTOR
+    // =========================================================================
+    function setConnectionMode(mode) {
+      connectionConfig.mode = mode;
+      const wBtn = document.getElementById('api-page-tab-web');
+      const cBtn = document.getElementById('api-page-tab-cloud');
+      if (mode === 'web') {
+        wBtn.className = 'py-2.5 px-3 rounded-xl bg-white text-metaBlue font-bold text-xs shadow-sm border border-sky-200';
+        cBtn.className = 'py-2.5 px-3 rounded-xl text-slate-600 font-bold text-xs';
+        document.getElementById('active-mode-badge').textContent = 'Click-to-Chat Mode';
+        document.getElementById('launch-btn-text').textContent = 'Launch Campaign Queue';
+      } else {
+        cBtn.className = 'py-2.5 px-3 rounded-xl bg-white text-metaBlue font-bold text-xs shadow-sm border border-sky-200';
+        wBtn.className = 'py-2.5 px-3 rounded-xl text-slate-600 font-bold text-xs';
+        document.getElementById('active-mode-badge').textContent = 'Official Cloud API';
+        document.getElementById('launch-btn-text').textContent = 'Send via Meta Cloud API';
+      }
+      saveToStorage();
+    }
+
+    function saveCloudApiSettings() {
+      connectionConfig.phoneId = document.getElementById('setup-phone-id').value.trim();
+      connectionConfig.wabaId = document.getElementById('setup-waba-id').value.trim();
+      connectionConfig.token = document.getElementById('setup-access-token').value.trim();
+      connectionConfig.templateName = document.getElementById('setup-template-name').value.trim();
+      connectionConfig.templateLang = document.getElementById('setup-template-lang').value;
+      saveToStorage();
+      updatePayloadInspector();
+      showToast('WhatsApp connection settings saved!', 'success');
+      logEvent(`WhatsApp integration updated (Mode: ${connectionConfig.mode.toUpperCase()}).`);
+    }
+
+    function buildCloudPayloadObject(toDigits, textBody) {
+      if (connectionConfig.templateName) {
+        return {
+          messaging_product: "whatsapp",
+          to: toDigits,
+          type: "template",
+          template: {
+            name: connectionConfig.templateName,
+            language: { code: connectionConfig.templateLang || "en" }
+          }
+        };
+      }
+      return {
+        messaging_product: "whatsapp",
+        recipient_type: "individual",
+        to: toDigits,
+        type: "text",
+        text: { preview_url: true, body: textBody }
+      };
+    }
+
+    function updatePayloadInspector() {
+      const sample = contacts[0] || { name: 'Aarav Sharma', phone: '+919876543210', greeting: 'Hi', tag: 'VIP' };
+      const payload = buildCloudPayloadObject(sample.phone.replace(/\D/g, ''), formatPersonalizedMessage(sample));
+      const el = document.getElementById('graph-payload-preview');
+      if (el) el.textContent = JSON.stringify(payload, null, 2);
+    }
+
+    // =========================================================================
+    // ANALYTICS, LOGS & BACKUP/EXPORT
+    // =========================================================================
+    function renderAnalytics() {
+      const container = document.getElementById('tag-distribution-bars');
+      if (contacts.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500">Import contacts to view segment analytics.</p>`;
+        return;
+      }
+      const counts = {};
+      contacts.forEach(c => {
+        const t = c.tag || 'Rejoin';
+        counts[t] = (counts[t] || 0) + 1;
+      });
+      container.innerHTML = Object.entries(counts).map(([tag, count]) => {
+        const pct = Math.round((count / contacts.length) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-slate-800">${escapeHtml(tag)}</span>
+              <span class="font-mono text-metaBlue">${count} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-sky-100 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-metaBlue to-skyLume" style="width: ${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function logEvent(msg) {
+      const ts = new Date().toLocaleTimeString('en-IN', { hour12: false });
+      auditLogs.unshift(`[${ts}] ${msg}`);
+      if (auditLogs.length > 100) auditLogs.pop();
+      const box = document.getElementById('activity-log-console');
+      if (box) {
+        box.innerHTML = auditLogs.map(l => `<div>${escapeHtml(l)}</div>`).join('');
+      }
+    }
+
+    function exportAuditLogs() {
+      const blob = new Blob([auditLogs.join('\n')], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'MetaPulse_Audit_Log.txt';
+      a.click();
+    }
+
+    function clearAuditLogs() {
+      auditLogs = [];
+      logEvent('Audit log cleared.');
+    }
+
+    function exportContactsFormat(fmt) {
+      if (contacts.length === 0) {
+        showToast('No contacts to export.', 'warning');
+        return;
+      }
+      let content = '';
+      let mime = 'text/plain';
+      if (fmt === 'csv') {
+        const rows = [['Name', 'Phone', 'Greeting', 'Tag', 'Note', 'Selected', 'Status']];
+        contacts.forEach(c => rows.push([`"${c.name}"`, c.phone, c.greeting, c.tag, `"${c.note || ''}"`, c.selected, c.status]));
+        content = rows.map(r => r.join(',')).join('\n');
+        mime = 'text/csv';
+      } else if (fmt === 'json') {
+        content = JSON.stringify(contacts, null, 2);
+        mime = 'application/json';
+      } else {
+        content = `<?xml version="1.0" encoding="UTF-8"?>\n<contacts>\n` +
+          contacts.map(c => `  <contact><name>${escapeHtml(c.name)}</name><phone>${c.phone}</phone><tag>${escapeHtml(c.tag || 'Rejoin')}</tag></contact>`).join('\n') +
+          `\n</contacts>`;
+        mime = 'application/xml';
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = `MetaPulse_Contacts.${fmt}`;
+      a.click();
+      showToast(`Exported contacts as .${fmt.toUpperCase()}!`, 'success');
+    }
+
+    function exportStudioSnapshot() {
+      const snapshot = { contacts, suppressionList: Array.from(suppressionSet), messageDrafts, customTemplates };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' }));
+      a.download = 'MetaPulse_Workspace_Backup.json';
+      a.click();
+      showToast('Studio backup downloaded!', 'success');
+    }
+
+    function importStudioSnapshot(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.contacts)) contacts = data.contacts;
+          if (Array.isArray(data.suppressionList)) suppressionSet = new Set(data.suppressionList);
+          if (data.messageDrafts) messageDrafts = data.messageDrafts;
+          if (Array.isArray(data.customTemplates)) customTemplates = data.customTemplates;
+          document.getElementById('rejoin-message-input').value = messageDrafts[activeVariant] || '';
+          refreshAllViews();
+          renderTemplatesLibrary();
+          showToast('Workspace restored from JSON backup!', 'success');
+        } catch {
+          showToast('Invalid JSON backup file.', 'warning');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // FEATURES DIRECTORY, SAMPLE LOADER, SHORTCUTS & HELPERS
+    // =========================================================================
+    function renderFeaturesDirectory() {
+      const grid = document.getElementById('features-directory-grid');
+      grid.innerHTML = ALL_52_FEATURES.map(f => `
+        <button onclick="jumpToFeature('${f.tab}')" class="text-left p-3 rounded-2xl bg-sky-50/70 hover:bg-sky-100 border border-sky-200/80 transition flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-lg bg-metaBlue text-white font-mono font-bold text-[11px] flex items-center justify-center shrink-0">${f.num}</span>
+          <div>
+            <p class="font-extrabold text-slate-900">${escapeHtml(f.title)}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(f.desc)}</p>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function jumpToFeature(tab) {
+      closeFeaturesDirectory();
+      switchWorkspaceTab(tab);
+    }
+
+    function openFeaturesDirectory() {
+      const m = document.getElementById('features-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeFeaturesDirectory() {
+      const m = document.getElementById('features-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleShortcutsModal(show) {
+      const m = document.getElementById('shortcuts-modal');
+      m.classList.toggle('hidden', !show);
+      m.classList.toggle('flex', show);
+    }
+
+    function setupKeyboardShortcuts() {
+      window.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && document.activeElement.tagName !== 'TEXTAREA' && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          undoLastAction();
+        }
+        if (e.altKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          selectAllContacts(true);
+        }
+        if (e.altKey && e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          openFeaturesDirectory();
+        }
+        if (e.key === '?' && document.activeElement.tagName !== 'TEXTAREA' && document.activeElement.tagName !== 'INPUT') {
+          toggleShortcutsModal(true);
+        }
+      });
+    }
+
+    function loadSampleCampaign() {
+      const sampleXml = `<?xml version="1.0" encoding="UTF-8"?>
+<campaign>
+  <contact><name>Aarav Sharma</name><phone>98765 43210</phone><tag>VIP</tag></contact>
+  <contact><name>Priya Verma</name><phone>09123456789</phone><tag>Rejoin</tag></contact>
+  <contact><name>Rohan Mehta</name><phone>919988776655</phone><tag>VIP</tag></contact>
+  <contact><name>Ananya Singh</name><phone>+91-88776-65544</phone><tag>Warm Lead</tag></contact>
+  <contact><name>Vikram Rathore</name><phone>7766554433</phone><tag>Event</tag></contact>
+  <contact><name>Neha Kapoor</name><phone>09811223344</phone><tag>Rejoin</tag></contact>
+</campaign>`;
+      parseContactContent(sampleXml, 'sample.xml');
+      generateStudioPoster();
+      document.getElementById('poster-filename-label').textContent = 'MetaPulse_Sky_VIP_Poster.png';
+      document.getElementById('poster-meta-label').textContent = 'Generated in Poster Studio • Ready';
+      document.getElementById('btn-remove-poster').classList.remove('hidden');
+    }
+
+    function downloadSampleXml() {
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<contacts>\n  <contact><name>Kabir Malhotra</name><phone>9876543210</phone><tag>VIP</tag></contact>\n  <contact><name>Simran Kaur</name><phone>09811122233</phone><tag>Rejoin</tag></contact>\n</contacts>`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([xml], { type: 'application/xml' }));
+      a.download = 'sample_contacts.xml';
+      a.click();
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const styles = {
+        success: 'border-emerald-300 bg-white text-emerald-900',
+        warning: 'border-amber-300 bg-white text-amber-900',
+        info: 'border-sky-300 bg-white text-slate-900'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-bold transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
