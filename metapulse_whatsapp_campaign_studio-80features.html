@@ -11,7 +11,7 @@
   <style>
     :root {
       --bg-top: #dceeff;
-      --bg-mid: #eef7ff;
+      --bg-mid: #eef7ff
       --bg-bot: #f9fcff;
       --surface: rgba(255, 255, 255, 0.94);
       --surface-solid: #ffffff;
@@ -673,6 +673,254 @@
             <span id="procText">Processing file &amp; saving +91 numbers...</span>
           </div>
 
+          /* ===== METAPULSE v8 ADD-ON: History + Call + 24h Lock + Follow-up stages =====
+   Is poore block ko <script> ke andar, is line se THEEK PEHLE paste karo:
+       analyzeTyperLive();
+       renderFeatureCatalog();
+   (Purane loadState / sendToNumber / sendNextReady / renderAll apne aap override ho jayenge.)
+*/
+var $ = function (id) { return document.getElementById(id); };
+var STAGE_NAME = { fresh: 'Fresh (Naya)', contacted: 'Contacted (24h lock)', followup: 'Follow-up Pending', replied: 'Replied', noreply: 'No Reply (Done)', closed: 'Closed', optout: 'Opt-Out' };
+var HIST_ICON = { msg: '💬 Message', followup: '🔁 Follow-up', call: '📞 Call', reply: '✅ Reply' };
+
+/* ---------- Storage + purana data migration ---------- */
+function loadState() {
+  var s = null;
+  try { var p = JSON.parse(localStorage.getItem(STORAGE_KEY)); if (p && Array.isArray(p.contacts)) s = p; } catch (e) {}
+  if (!s) s = { contacts: [], locks: {}, sentLog: [], logs: [] };
+  s.contacts.forEach(function (c) {
+    if (!c.history) {
+      c.history = [];
+      // Jisko pehle message ja chuka tha, wo Fresh me wapas nahi aayega
+      if (c.sentCount > 0) c.history.push({ t: (s.locks || {})[c.num] || 0, type: 'msg', note: 'Purana record (pehle bheja tha)' });
+    }
+  });
+  return s;
+}
+
+/* ---------- Stage logic (sabse important) ---------- */
+function histOf(c) { return c.history || (c.history = []); }
+function lastMsg(c) {
+  var m = histOf(c).filter(function (h) { return h.type === 'msg' || h.type === 'followup'; });
+  return m.length ? m[m.length - 1] : null;
+}
+function fuCount(c) { return histOf(c).filter(function (h) { return h.type === 'followup'; }).length; }
+function maxFU() { return Math.max(0, parseInt(($('fuMax') || {}).value, 10) || 2); }
+
+function stageOf(c, now) {
+  now = now || Date.now();
+  if (c.optOut) return 'optout';
+  if (c.closed) return 'closed';
+  if (c.replied) return 'replied';
+  var m = lastMsg(c);
+  if (!m) return 'fresh';
+  if (now - (m.t || 0) < getLockDurationMs()) return 'contacted';   // 24h lock
+  return fuCount(c) >= maxFU() ? 'noreply' : 'followup';             // 24h baad follow-up queue
+}
+
+/* ---------- Follow-up message ---------- */
+function buildFollowUp(c) {
+  var vs = (($('fuFormat') || {}).value || 'Hi {number}, ek chhota reminder. Opt-out ke liye STOP likhein.')
+    .split('||').map(function (s) { return s.trim(); }).filter(Boolean);
+  var n = fuCount(c);
+  var today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  var text = vs[n % vs.length]
+    .replace(/\{number\}/gi, '+' + c.num).replace(/\{tag\}/gi, c.tag || 'VIP').replace(/\{date\}/gi, today);
+  return { text: text, variantNum: (n % vs.length) + 1 };
+}
+
+/* ---------- Send (Fresh) ya Follow-up ---------- */
+async function sendToNumber(num, isFU) {
+  var now = Date.now();
+  var c = state.contacts.find(function (x) { return x.num === num; });
+  if (!c || c.optOut) return;
+  var st = stageOf(c, now);
+  if (st !== (isFU ? 'followup' : 'fresh')) {
+    showToast('Is number ko pehle message ja chuka hai (' + STAGE_NAME[st] + '). Dobara nahi bhejunga.');
+    return;
+  }
+  if (isQuietHoursIST() && $('quietGuard').value === 'block') { showToast('Raat 10 PM – 8 AM IST guard active hai.'); return; }
+  var cap = parseInt($('dailyCap').value, 10) || 40;
+  if (todaySentCount(now) >= cap) { showToast('Daily limit (' + cap + ') poori ho gayi hai.'); return; }
+  var gapSec = parseInt($('gapSec').value, 10) || 15;
+  var elapsed = (now - lastClickTime) / 1000;
+  if (lastClickTime && elapsed < gapSec) { showToast('Spam safety: ' + Math.ceil(gapSec - elapsed) + 's rukein.'); return; }
+
+  triggerProgressAnimation('Opening WhatsApp for ' + formatDisplayIN(num) + ' & locking...');
+  lastClickTime = now; lastLockedNum = num;
+  state.locks[num] = now; state.sentLog.push(now);
+  c.sentCount = (c.sentCount || 0) + 1;
+  c.lastSentAt = new Date(now).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+  var built = isFU ? buildFollowUp(c) : buildMessageForContact(c, variantCursor++);
+  histOf(c).push({ t: now, type: isFU ? 'followup' : 'msg', note: (isFU ? 'Follow-up #' + (fuCount(c) + 1) + ' • ' : '') + 'Variant #' + built.variantNum });
+  var copiedImg = isFU ? false : await copyPosterToClipboard();
+
+  addLog((isFU ? 'Follow-up' : 'Message') + ' -> ' + formatDisplayIN(num) + ' (24h lock' + (copiedImg ? ', poster copied' : '') + ')');
+  saveState(); renderAll();
+  window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(built.text), '_blank', 'noopener,noreferrer');
+  showToast(formatDisplayIN(num) + ' ke liye WhatsApp khul gaya, ' + $('lockHours').value + 'h lock lag gaya!');
+}
+
+function sendNextReady() {
+  var now = Date.now();
+  var l = state.contacts.filter(function (c) { return stageOf(c, now) === 'fresh'; });
+  var n = l.find(function (c) { return c.starred; }) || l[0];
+  if (!n) { showToast('Koi fresh number nahi bacha.'); return; }
+  sendToNumber(n.num);
+}
+function sendNextFollowup() {
+  var now = Date.now();
+  var l = state.contacts.filter(function (c) { return stageOf(c, now) === 'followup'; });
+  var n = l.find(function (c) { return c.starred; }) || l[0];
+  if (!n) { showToast('Abhi koi follow-up pending nahi hai.'); return; }
+  sendToNumber(n.num, true);
+}
+
+/* ---------- Call + Reply ---------- */
+function logCall(num) {
+  var c = state.contacts.find(function (x) { return x.num === num; });
+  if (!c) return;
+  window.open('tel:+' + num, '_self');
+  setTimeout(function () {
+    var r = prompt('Call ka result?\n1 = Uthaya\n2 = Nahi uthaya\n3 = Busy\n4 = Interested\n5 = Not interested', '2');
+    if (r === null) return;
+    var map = { '1': 'Uthaya', '2': 'Nahi uthaya', '3': 'Busy', '4': 'Interested', '5': 'Not interested' };
+    var label = map[String(r).trim()] || 'Call kiya';
+    histOf(c).push({ t: Date.now(), type: 'call', note: label });
+    if (r == '4') c.replied = true;       // interested = reply mana, follow-up band
+    if (r == '5') c.closed = true;        // not interested = band
+    addLog('Call -> ' + formatDisplayIN(num) + ' (' + label + ')');
+    saveState(); renderAll();
+  }, 700);
+}
+function markReplied(num) {
+  var c = state.contacts.find(function (x) { return x.num === num; });
+  if (!c) return;
+  c.replied = true;
+  histOf(c).push({ t: Date.now(), type: 'reply', note: 'Client ne reply kiya' });
+  saveState(); renderAll();
+  showToast(formatDisplayIN(num) + ' Replied mark hua, follow-up band.');
+}
+
+/* ---------- Pehle se message kiye hue numbers import ---------- */
+function importAlreadyMessaged() {
+  var raw = $('alreadyBox').value, d = $('sentDate').value;
+  var t = d ? new Date(d + 'T12:00:00').getTime() : Date.now();
+  var tag = $('defaultTag').value || 'VIP';
+  var nums = Array.from(new Set((raw.match(/(?:\+?91[\s.-]?)?0?[6-9]\d{4}[\s.-]?\d{5}/g) || []).map(normalizeIN).filter(Boolean)));
+  var idx = new Map(state.contacts.map(function (c) { return [c.num, c]; }));
+  var added = 0, marked = 0;
+  nums.forEach(function (n) {
+    var c = idx.get(n);
+    if (!c) { c = { num: n, tag: tag, optOut: false, starred: false, note: '', sentCount: 0, lastSentAt: null, history: [] }; state.contacts.push(c); idx.set(n, c); added++; }
+    if (!lastMsg(c)) { histOf(c).push({ t: t, type: 'msg', note: 'Pehle se message ho chuka (import)' }); c.sentCount = (c.sentCount || 0) + 1; state.locks[n] = t; marked++; }
+  });
+  addLog('Already-messaged import: ' + marked + ' marked, ' + added + ' naye add.');
+  $('alreadyBox').value = '';
+  saveState(); renderAll();
+  showToast(marked + ' numbers Contacted me gaye (' + added + ' naye add hue).');
+}
+
+/* ---------- History ---------- */
+function renderHistory() {
+  var box = $('histList'); if (!box) return;
+  var f = $('histFilter').value, all = [];
+  state.contacts.forEach(function (c) { (c.history || []).forEach(function (h) { if (f === 'all' || h.type === f) all.push([c, h]); }); });
+  all.sort(function (a, b) { return (b[1].t || 0) - (a[1].t || 0); });
+  $('histCount').textContent = all.length + ' entries';
+  box.innerHTML = all.length ? all.slice(0, 200).map(function (x) {
+    var h = x[1];
+    return '<div class="log-line">' + (h.t ? new Date(h.t).toLocaleString('en-IN') : 'Date unknown') + ' • ' + formatDisplayIN(x[0].num) + ' • ' + HIST_ICON[h.type] + ' • ' + (h.note || '') + '</div>';
+  }).join('') : '<div style="color:#94a3b8;">Abhi koi history nahi.</div>';
+}
+function exportHistoryCSV() {
+  var rows = ['date_time,number,type,note'];
+  state.contacts.forEach(function (c) {
+    (c.history || []).forEach(function (h) {
+      rows.push('"' + (h.t ? new Date(h.t).toLocaleString('en-IN') : 'unknown') + '",+' + c.num + ',' + h.type + ',"' + (h.note || '').replace(/"/g, '""') + '"');
+    });
+  });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' }));
+  a.download = 'metapulse_history.csv'; a.click();
+  showToast('History CSV download ho gayi!');
+}
+
+/* ---------- Queue render (stage ke hisaab se) ---------- */
+function renderAll() {
+  var now = Date.now();
+  var q = ($('searchBox').value || '').toLowerCase().trim();
+  var fS = $('filterStatus').value, fT = $('filterTag').value;
+  var cnt = { fresh: 0, contacted: 0, followup: 0, replied: 0, noreply: 0, closed: 0, optout: 0 };
+  var starred = 0, rows = [];
+
+  state.contacts.forEach(function (c) {
+    var st = stageOf(c, now); cnt[st]++; if (c.starred) starred++;
+    if (q && c.num.indexOf(q) < 0 && (c.tag || '').toLowerCase().indexOf(q) < 0 && (c.note || '').toLowerCase().indexOf(q) < 0) return;
+    if (fT !== 'all' && c.tag !== fT) return;
+    if (fS === 'starred') { if (!c.starred) return; } else if (fS !== 'all' && st !== fS) return;
+    rows.push([c, st]);
+  });
+
+  Array.prototype.forEach.call($('filterStatus').options, function (o) {
+    if (cnt[o.value] !== undefined) o.textContent = STAGE_NAME[o.value] + ' (' + cnt[o.value] + ')';
+  });
+
+  var listEl = $('queueList'); listEl.innerHTML = '';
+  if (!rows.length) listEl.innerHTML = '<div class="empty-state"><strong>Is filter me koi number nahi</strong><p>Upar filter badlo ya naye numbers save karo.</p></div>';
+
+  rows.slice(0, 150).forEach(function (r) {
+    var c = r[0], st = r[1], rem = remainingLockMs(c.num, now);
+    var m = lastMsg(c), fu = fuCount(c);
+    var cls = 'item' + (st === 'optout' ? ' opted-out' : (st === 'contacted' ? ' locked' + ((rem > 0 && c.num === lastLockedNum) ? ' just-locked' : '') : '')) + (c.starred ? ' starred' : '');
+    var badge;
+    if (st === 'contacted') badge = rem > 0 ? '<span class="badge-lock" data-lock-num="' + c.num + '">Locked ' + formatDuration(rem) + '</span>' : '<span class="badge-lock">Contacted</span>';
+    else if (st === 'fresh') badge = '<span class="badge-ok">Fresh • Pehla message baaki</span>';
+    else if (st === 'followup') badge = '<span class="badge-lock" style="color:#6d28d9;">Follow-up ready (' + fu + '/' + maxFU() + ' ho chuke)</span>';
+    else badge = '<span class="badge-out">' + STAGE_NAME[st] + '</span>';
+    var last = m ? ' • Last: ' + (m.t ? new Date(m.t).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'purana') : '';
+
+    var main;
+    if (st === 'fresh') main = '<button onclick="sendToNumber(\'' + c.num + '\')">Send</button>';
+    else if (st === 'followup') main = '<button class="ok" onclick="sendToNumber(\'' + c.num + '\',true)">Send Follow-up</button>';
+    else main = '<button disabled>' + (st === 'contacted' ? 'Locked' : STAGE_NAME[st]) + '</button>';
+    var replyBtn = (st === 'contacted' || st === 'followup') ? '<button class="sm sec" onclick="markReplied(\'' + c.num + '\')">Replied ✓</button>' : '';
+
+    var row = document.createElement('div');
+    row.className = cls;
+    row.innerHTML =
+      '<div><div class="num"><span style="cursor:pointer;" onclick="copySingleNumber(\'' + c.num + '\')" title="Copy">' + formatDisplayIN(c.num) + '</span>' +
+      '<span class="tag-chip">' + (c.tag || 'VIP') + '</span>' +
+      (c.sentCount ? '<span class="tag-chip" style="background:#ccfbf1;color:#0f766e;">Sent ' + c.sentCount + 'x</span>' : '') +
+      (c.note ? '<span class="tag-chip" style="background:#fef3c7;color:#b45309;">' + c.note + '</span>' : '') +
+      '</div><div class="meta">' + badge + last + '</div></div>' +
+      '<div class="actions">' +
+      '<button class="sm sec" onclick="toggleStar(\'' + c.num + '\')">' + (c.starred ? '★' : '☆') + '</button>' +
+      '<button class="sm sec" onclick="editNote(\'' + c.num + '\')">Note</button>' +
+      '<button class="sm sec" onclick="logCall(\'' + c.num + '\')" title="Call">📞 Call</button>' +
+      replyBtn +
+      '<button class="sm ' + (c.optOut ? 'ok' : 'warn') + '" onclick="toggleOptOut(\'' + c.num + '\')">' + (c.optOut ? 'Activate' : 'Opt-Out') + '</button>' +
+      '<button class="sm danger" onclick="deleteContact(\'' + c.num + '\')">✕</button>' + main + '</div>';
+    listEl.appendChild(row);
+  });
+
+  var cap = parseInt($('dailyCap').value, 10) || 40, today = todaySentCount(now);
+  $('stTotal').textContent = state.contacts.length;
+  $('stReady').textContent = cnt.fresh;
+  $('stLocked').textContent = cnt.contacted;
+  $('stToday').textContent = today;
+  $('stStarred').textContent = starred;
+  $('queueCountBadge').textContent = rows.length + ' / ' + state.contacts.length + ' contacts';
+
+  updateSafetyHealth(today, cap);
+  updatePreview();
+  renderSeriesChart();
+  renderLogs();
+  renderHistory();
+}
+
+     
           <!-- Smart Contact Typer -->
           <div class="typer-shell">
             <div class="typer-top">
